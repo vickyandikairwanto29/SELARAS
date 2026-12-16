@@ -12,11 +12,12 @@
 <meta name="apple-mobile-web-app-title" content="SELARAS">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>SELARAS – Prototype</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F7FB;--pri:#20334D;--acc:#286DA8;--mut:#7A8799;--line:#E3EAF3;--soft:#E8F1FA;--red:#C0443C;--grn:#2E8B63;--grnbg:#E4F4EC;--redbg:#FBEAE8;--tug:#D9822B;--tugbg:#FDF1E1;--card:#fff;--swoff:#C9D4E2;--outer:#DDE5EF;--toast:#20334D;color-scheme:light}
+:root{--bg:#F4F7FB;--pri:#20334D;--acc:#286DA8;--mut:#7A8799;--line:#E3EAF3;--soft:#E8F1FA;--red:#C0443C;--grn:#2E8B63;--grnbg:#E4F4EC;--redbg:#FBEAE8;--tug:#D9822B;--tugbg:#FDF1E1;--keg:#7F77DD;--kegbg:#EEEDFE;--kegtx:#534AB7;--card:#fff;--swoff:#C9D4E2;--outer:#DDE5EF;--toast:#20334D;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:var(--outer);color:var(--pri);display:flex;align-items:center;justify-content:center}
@@ -81,79 +82,129 @@ h1{font-size:21px;font-weight:800;margin-top:16px}h2{font-size:17px;font-weight:
 .chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.chips button{padding:9px 16px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:700;font-size:13px}.chips .on{background:var(--acc);color:#fff}
 #toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--toast);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90%;text-align:center}#toast.show{opacity:1}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-:root[data-theme="dark"]{--bg:#0E1626;--card:#16233A;--pri:#E6EDF7;--acc:#3B88CB;--mut:#93A3BA;--line:#25364F;--soft:#1C2E4A;--red:#E5675F;--grn:#4CC38A;--grnbg:#173A2C;--redbg:#3A1F25;--tug:#F0A04B;--tugbg:#3A2B17;--swoff:#3A4B66;--outer:#070C16;--toast:#2B3F5E;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0E1626;--card:#16233A;--pri:#E6EDF7;--acc:#3B88CB;--mut:#93A3BA;--line:#25364F;--soft:#1C2E4A;--red:#E5675F;--grn:#4CC38A;--grnbg:#173A2C;--redbg:#3A1F25;--tug:#F0A04B;--tugbg:#3A2B17;--keg:#9D96F0;--kegbg:#2A2752;--kegtx:#B9B4F5;--swoff:#3A4B66;--outer:#070C16;--toast:#2B3F5E;color-scheme:dark}
 .pg{height:5px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}.pg i{display:block;height:100%;background:var(--tug);transition:width .2s}.tcard.done .pg i{background:var(--grn)}
 .sl{display:grid;gap:2px;margin-top:6px}.si{display:flex;align-items:center;gap:10px;font-size:13px;text-align:left;padding:5px 0;width:100%;color:var(--pri)}
 .cb{width:20px;height:20px;border-radius:7px;border:2px solid #9FB0C6;display:grid;place-items:center;color:#fff;flex:none}.si.done .cb{background:var(--grn);border-color:var(--grn)}.si.done .st2{text-decoration:line-through;color:var(--mut)}
 .subf{display:grid;gap:4px;margin-top:6px}.subr{display:flex;align-items:center;gap:8px}.subr .si{width:auto;padding:0}.subr .sbt{flex:1;font-size:14px;font-weight:600}.subr .ck{width:26px;height:26px}
 .fld .addrow{display:flex;gap:8px;margin-top:8px;align-items:center}.fld .addrow input{margin:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);font-size:14px}
+.rad{width:20px;height:20px;border-radius:50%;border:2px solid #9FB0C6;flex:none;margin-left:auto}.rad.on{border:6px solid var(--acc)}
+.scard.done{border-left-color:var(--grn)}.scard.done .tt{text-decoration:none;color:var(--mut)}
+.tag.kg{background:var(--kegbg);color:var(--kegtx)}.tag.kl{background:var(--soft);color:var(--acc)}
+.scard.keg{border-left-color:var(--keg)}.scard.keg.done{border-left-color:var(--grn)}
+.dot.kg{background:var(--keg)}.dot.kl{background:var(--acc)}
+.nxc{margin-top:12px;border-left:4px solid var(--acc)}
+.late{display:block;width:100%;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--redbg);color:var(--red);font-weight:700;font-size:13px;text-align:left}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}.stat b{font-size:22px;display:block;line-height:1.2}.stat span{font-size:11px;color:var(--mut);font-weight:600}
+.av{overflow:hidden}
+.camb{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;border:3px solid var(--bg)}
+#tut{position:absolute;inset:0;background:var(--bg);z-index:7;display:none;flex-direction:column;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 22px calc(20px + env(safe-area-inset-bottom,0px))}#tut.show{display:flex}
+.tv{display:flex;align-items:center;justify-content:center;min-height:250px;margin-top:14px;flex:none}
+.tdots{display:flex;justify-content:center;gap:6px;margin:20px 0}.tdots i{width:7px;height:7px;border-radius:99px;background:var(--line)}.tdots i.on{width:22px;background:var(--acc)}
+.mdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;flex:none}
+.scard.kul{border-left-color:var(--mc)}.scard.kul.done{border-left-color:var(--grn)}
+.scard.kul .tm{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 12%,var(--card))}
+.wcs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.wc{width:30px;height:30px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}.wc.on{box-shadow:0 0 0 2.5px var(--pri)}
+.greet{display:flex;gap:14px;align-items:center;border-radius:20px;padding:16px;margin-top:14px}
+.gic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.55)}
+.gt{font-size:19px;font-weight:800}.gs{font-size:13px;margin-top:2px;line-height:1.4}
+.greet.pagi{background:#FFF1CC;color:#6B4E00}.greet.siang{background:#DDEEFB;color:#0C447C}.greet.sore{background:#FCE3D2;color:#7A3A12}.greet.malam{background:#E2E4FA;color:#2E2F7A}
+:root[data-theme="dark"] .gic{background:rgba(255,255,255,.12)}
+:root[data-theme="dark"] .greet.pagi{background:#3A3115;color:#F3D88A}:root[data-theme="dark"] .greet.siang{background:#16324A;color:#A9D3F5}:root[data-theme="dark"] .greet.sore{background:#40261A;color:#F6C3A3}:root[data-theme="dark"] .greet.malam{background:#26274F;color:#BFC2F2}
+.cf{position:absolute;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:8;animation:cfly .85s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cfly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 120px)) rotate(var(--rot));opacity:0}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}}
+#coach{position:absolute;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:4;display:none;background:var(--pri);color:var(--bg);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28)}#coach.show{display:block}
+.cmn{font-size:11px;font-weight:700;opacity:.75;letter-spacing:.3px}.cmt{font-size:14px;font-weight:600;margin-top:4px;line-height:1.4}.cmb{display:flex;justify-content:space-between;margin-top:8px}.cmb button{font-size:12px;font-weight:700;color:inherit;opacity:.8}
+.coaching #screen{padding-bottom:150px}
+.coach-pulse{outline:3px solid var(--acc);outline-offset:3px;border-radius:14px;animation:cpulse 1.1s ease-in-out infinite}
+@keyframes cpulse{0%,100%{box-shadow:0 0 0 0 rgba(59,136,203,.5)}50%{box-shadow:0 0 0 9px rgba(59,136,203,0)}}
+@media(prefers-reduced-motion:reduce){.coach-pulse{animation:none}}
+.tabs.t3{grid-template-columns:1.7fr 1.1fr 1fr}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs.t2{grid-template-columns:1fr 1fr}
+#snack{position:absolute;left:12px;right:12px;bottom:84px;z-index:9;display:none;align-items:center;gap:12px;background:var(--toast);color:#fff;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600}
+#snack.show{display:flex}#snack span{flex:1}#snack button{color:#9CCBFF;font-weight:700;font-size:13px}
+.wsp{display:inline-block}
+.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 </style>
 </head>
 <body>
-<div class="phone"><div id="screen"></div><nav id="nav"></nav><div id="ov"></div><div id="toast"></div></div>
+<div class="phone"><div id="screen"></div><nav id="nav"></nav><div id="ov"></div><div id="tut"></div><div id="coach"></div><div id="toast"></div><div id="snack"></div></div>
 <script>
 const TODAY=(d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))(new Date()),$=i=>document.getElementById(i);
 const DS=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],MS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-const fresh=()=>({ob:false,tab:"home",sel:TODAY,tf:"Mendatang",view:null,nid:1,
- prof:{nama:"",nim:"",prodi:"",sem:"",fak:""},set:{rem:true,remH:3,rest:true,gap:30,alarm:true,lead:60,talarm:true,tlead:1440,theme:"auto"},tasks:[],sched:[],fired:[]});
+const fresh=()=>({ob:false,tab:"home",sel:TODAY,tf:"7 Hari ke Depan",jf:"7 Hari ke Depan",jt:"Agenda",jh:null,kuliah:[],mkc:{},fin:[],js:"Kuliah",view:null,nid:1,
+ prof:{nama:"",nim:"",prodi:"",sem:"",fak:""},set:{rem:true,remH:3,rest:true,gap:30,alarm:true,lead:60,talarm:true,tlead:1440,theme:"auto",sound:"bip",vib:true,vibPat:"sedang"},tasks:[],sched:[],fired:[]});
 let S=fresh();try{const x=localStorage.getItem("selaras");if(x)S=JSON.parse(x)}catch(e){}
-S.sel=TODAY;S.fired=S.fired||[];S.set=Object.assign({alarm:true,lead:60,talarm:true,tlead:1440,theme:"auto"},S.set);if(![30,60,120,180].includes(S.set.lead))S.set.lead=60;if(![360,720,1440,2880].includes(S.set.tlead))S.set.tlead=1440;
+S.sel=TODAY;if(S.tf==="Minggu Ini"||S.tf==="7 Hari")S.tf="7 Hari ke Depan";if(S.jf==="Minggu Ini"||S.jf==="7 Hari"||S.jf==="Selesai"||!S.jf)S.jf="7 Hari ke Depan";S.jt=S.jt||"Agenda";S.kuliah=S.kuliah||[];S.mkc=S.mkc||{};S.fin=S.fin||[];S.js=S.js||"Kuliah";S.fired=S.fired||[];S.set=Object.assign({alarm:true,lead:60,talarm:true,tlead:1440,theme:"auto",sound:"bip",vib:true,vibPat:"sedang"},S.set);if(![60,90,120,360,720,1440].includes(S.set.lead))S.set.lead=60;if(![720,1440,2880,4320].includes(S.set.tlead))S.set.tlead=1440;
 const save=()=>{try{localStorage.setItem("selaras",JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const D=i=>new Date(i+"T12:00:00Z"),iso=d=>d.toISOString().slice(0,10),add=(i,n)=>{const d=D(i);d.setUTCDate(d.getUTCDate()+n);return iso(d)};
 const fmt=(i,s)=>{const d=D(i);return DS[d.getUTCDay()]+", "+d.getUTCDate()+" "+(s?MS[d.getUTCMonth()].slice(0,3):MS[d.getUTCMonth()])+" "+d.getUTCFullYear()};
 const mon=i=>add(i,-((D(i).getUTCDay()+6)%7)),mins=t=>+t.slice(0,2)*60+ +t.slice(3);
 const ini=()=>S.prof.nama.trim()?S.prof.nama.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase():"M";
-const I={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',jadwal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',tugas:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',profil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',back:'<path d="M15 5l-7 7 7 7"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',chk:'<path d="M5 12l5 5 9-10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const I={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',jadwal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',tugas:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',profil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',back:'<path d="M15 5l-7 7 7 7"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',chk:'<path d="M5 12l5 5 9-10"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px">${I[k]}</svg>`;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
 function sheet(h){$("ov").innerHTML='<div class="sheet">'+h+'</div>';$("ov").classList.add("show")}
-function closeSheet(){$("ov").classList.remove("show");$("ov").innerHTML=""}
+function closeSheet(){stopSound();$("ov").classList.remove("show");$("ov").innerHTML=""}
 $("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeSheet()});
-function go(t){S.tab=t;S.view=null;render();$("screen").scrollTop=0}
-function openV(t,id){S.view={t,id:id||0};render();$("screen").scrollTop=0}
-function back(){S.view=null;render()}
+function go(t){S.tab=t;S.view=null;render();fxTop()}
+function openV(t,id){S.view={t,id:id||0};render();fxTop()}
+function back(){stopSound();S.view=null;render()}
 const bell=()=>`<button class="round" onclick="openV('notif')" aria-label="Notifikasi">${ic("bell")}${notifs().length?"<i></i>":""}</button>`;
-const hdr=()=>`<div class="row sb"><div class="logo">SELARAS</div>${bell()}</div>`;
+const hdr=()=>`<div class="row sb"><div class="logo">SELARAS</div><div class="row" style="gap:8px"><button class="round" style="font-weight:800;font-size:17px;color:var(--acc)" onclick="openV('help')" aria-label="Panduan penggunaan">?</button>${bell()}</div></div>`;
 function notifs(){if(!S.set.rem)return[];return S.tasks.filter(t=>!t.done&&t.d>=TODAY&&t.d<=add(TODAY,S.set.remH)).sort((a,b)=>a.d.localeCompare(b.d))}
 const upc=()=>S.tasks.filter(t=>!t.done).sort((a,b)=>(a.d+a.w).localeCompare(b.d+b.w));
-const occ=(s,d)=>s.d===d||(s.rep==="weekly"&&d>s.d&&(!s.until||d<=s.until)&&Math.round((D(d)-D(s.d))/864e5)%7===0);
-const dayEv=d=>S.sched.filter(s=>occ(s,d)).sort((a,b)=>mins(a.a)-mins(b.a));
+const wd=d=>(new Date(d+"T12:00:00Z").getUTCDay()+6)%7,HR=["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
+const kocc=(k,d)=>wd(d)===k.h&&d>=k.from&&(!k.until||d<=k.until);
+const dayEv=d=>[...S.sched.filter(x=>x.d===d),...S.kuliah.filter(k=>kocc(k,d)).map(k=>({...k,tipe:"kuliah",kat:"Kuliah"}))].sort((a,b)=>mins(a.a)-mins(b.a));
 
 function week(){const m=mon(S.sel),mo=D(S.sel);let h=`<div class="row sb" style="margin-top:16px"><button class="calbtn" onclick="calOpen()" aria-label="Pilih tanggal">${ic("jadwal")}<span>${MS[mo.getUTCMonth()]} ${mo.getUTCFullYear()}</span><span style="color:var(--mut)">▾</span></button><span class="row"><button class="lnk" onclick="S.sel=add(S.sel,-7);render()" aria-label="Minggu sebelumnya">‹</button><button class="lnk" onclick="S.sel='${TODAY}';render()">Hari ini</button><button class="lnk" onclick="S.sel=add(S.sel,7);render()" aria-label="Minggu berikutnya">›</button></span></div><div class="card" style="margin-top:8px;padding:8px"><div class="week">`;
  for(let i=0;i<7;i++){const d=add(m,i),has=dayEv(d).length||S.tasks.some(t=>!t.done&&t.d===d);h+=`<button class="wd ${d===S.sel?"on":""} ${has?"has":""}" onclick="S.sel='${d}';render()">${["Sen","Sel","Rab","Kam","Jum","Sab","Min"][i]}<b>${+d.slice(8)}</b><u></u></button>`}
  return h+"</div></div>"}
-function tcard(t){const late=t.d<TODAY&&!t.done;return `<div class="card tcard ${t.done?"done":""}" style="margin-top:10px"><div class="row sb" style="align-items:flex-start"><div style="cursor:pointer;flex:1" onclick="openV('task',${t.id})"><div class="meta" style="margin:0"><span class="tag ${t.done?"ok":"tg"}">${t.done?"✓ Selesai":"Tugas"}</span> ${esc(t.mk)} • ${t.tipe}</div><div class="tt" style="font-size:15px;margin-top:6px">${esc(t.j)}</div></div>
- <div class="row" style="gap:6px;flex:none"><button class="ck" onclick="openV('task',${t.id})" aria-label="Ubah tugas">${ic("edit")}</button><button class="ck del" onclick="del('task',${t.id})" aria-label="Hapus tugas">${ic("trash")}</button>${t.done?`<button class="ck" style="background:var(--line);color:var(--pri)" onclick="undo(${t.id})" aria-label="Batalkan selesai">${ic("x")}</button>`:`<button class="ck ok" onclick="toggle(${t.id})" aria-label="Tandai selesai">${ic("chk")}</button>`}</div></div>
+function tcard(t){const late=t.d<TODAY&&!t.done;return `<div class="card tcard ${t.done?"done":""}" style="margin-top:10px"><div class="row sb" style="align-items:flex-start"><div style="cursor:pointer;flex:1" onclick="openV('task',${t.id})"><div class="meta" style="margin:0"><span class="tag ${t.done?"ok":"tg"}">${t.done?"✓ Selesai":"Tugas"}</span> <span class="mdot" style="background:${mkColor(t.mk)}"></span>${esc(t.mk)} • ${t.tipe}</div><div class="tt" style="font-size:15px;margin-top:6px">${esc(t.j)}</div></div>
+ <div class="row" style="gap:6px;flex:none"><button class="ck" onclick="openV('task',${t.id})" aria-label="Ubah tugas">${ic("edit")}</button><button class="ck del" onclick="del('task',${t.id})" aria-label="Hapus tugas">${ic("trash")}</button>${t.done?`<button class="ck" style="background:var(--line);color:var(--pri)" onclick="undo(${t.id})" aria-label="Batalkan selesai">${ic("x")}</button>`:`<button class="ck ok" onclick="toggle(${t.id},event)" aria-label="Tandai selesai">${ic("chk")}</button>`}</div></div>
  ${subsHtml(t)}<div class="dl"><span class="row" style="gap:6px">${ic("clock")}<span>Deadline: <b style="color:${late?"var(--red)":"inherit"}">${fmt(t.d,1)}</b></span></span><span class="tag">${t.w} WIB</span></div></div>`}
-function scard(s){return `<div class="card evt scard" onclick="openV('sched',${s.id})"><div class="tm">${s.a}<br>${s.b}</div><div style="flex:1"><div class="meta" style="margin:0 0 4px"><span class="tag kg">Kegiatan</span> ${esc(s.kat)}${s.rep==="weekly"?' <span class="tag">Mingguan</span>':""}${S.set.alarm&&s.alarm!==false?` <span style="color:var(--acc);display:inline-flex;vertical-align:middle" title="Alarm aktif">${ic("bell")}</span>`:""}</div><div class="tt">${esc(s.j)}</div><div class="meta">${esc(s.l||"Lokasi belum diisi")}</div></div></div>`}
-const emptyT=(h,p,b,f)=>`<div class="card empty"><b>${h}</b><p>${p}</p><button class="btn sm" onclick="${f}">${b}</button></div>`;
+function scard(s,d,tt,hist){if(d===undefined)d=S.sel;const kl=s.tipe==="kuliah",dn=d!==null&&isDone(s,d),ed=kl?"kuliah":"sched",lbl=kl?"Kuliah":esc(s.kat),key=(kl?"k":"g")+s.id+"|"+d,manual=d!==null&&S.fin.includes(key),
+ live=!dn&&d!==null&&new Date(d+"T"+s.a+":00").getTime()<=Date.now(),canDone=!dn&&d!==null&&d<=nowISO(),
+ tg=kl?'<span class="tag kl">Kuliah</span>':'<span class="tag kg">Kegiatan</span>',
+ head=dn?`<span class="tag ok">✓ Selesai</span> ${lbl}`:s.ended?`${tg} <span class="tag">Berakhir</span>`:tt&&d!==null?`${tg} ${live?'<span class="tag ok">● Berlangsung</span>':'<span class="tag">Belum</span>'}`:`${tg}${kl?"":" "+lbl}`,
+ btns=(hist&&kl?"":`<button class="ck" onclick="event.stopPropagation();openV('${ed}',${s.id})" aria-label="Ubah jadwal">${ic("edit")}</button><button class="ck del" onclick="event.stopPropagation();del('${ed}',${s.id})" aria-label="Hapus jadwal">${ic("trash")}</button>`)+(canDone?`<button class="ck ok" onclick="event.stopPropagation();markDone('${kl?"k":"g"}',${s.id},'${d}',event)" aria-label="Tandai selesai">${ic("chk")}</button>`:"")+(manual&&!isPast(s,d)?`<button class="ck" style="background:var(--line);color:var(--pri)" onclick="event.stopPropagation();unDone('${key}')" aria-label="Batalkan selesai">${ic("x")}</button>`:"");
+ return `<div class="card evt scard ${kl?"kul":"keg"} ${dn?"done":""}" style="--mc:${kl?mkColor(s.j):"var(--keg)"}" ${hist&&kl?"":`onclick="openV('${ed}',${s.id})"`}><div class="tm">${s.a}<br>${s.b}${mins(s.b)<=mins(s.a)?"<sup>+1</sup>":""}</div><div style="flex:1;min-width:0"><div class="meta" style="margin:0 0 4px">${head}${!dn&&S.set.alarm&&s.alarm!==false?` <span style="color:var(--acc);display:inline-flex;vertical-align:middle" title="Alarm aktif">${ic("bell")}</span>`:""}</div><div class="tt">${kl?`<span class="mdot" style="background:var(--mc)"></span>`:""}${esc(s.j)}</div><div class="meta">${esc(s.l||(kl?"Ruang belum diisi":"Lokasi belum diisi"))}${kl&&s.dosen?" • "+esc(s.dosen):""}</div>${tt&&d!==null?`<div class="meta" style="margin-top:2px">${d===nowISO()?"Hari ini":"Berikutnya: "+fmt(d,1).slice(0,-5)}</div>`:""}</div><div class="row" style="gap:6px;flex:none;align-self:flex-start">${btns}</div></div>`}
+const emptyT=(h,p,b,f)=>`<div class="card empty"><div class="ico" style="margin:0 auto 10px;width:44px;height:44px;border-radius:14px">${ic(/task|tugas/.test(f)?"tugas":"jadwal")}</div><b>${h}</b><p>${p}</p><button class="btn sm" onclick="${f}">${b}</button></div>`;
 
 function vOb(){return `<div class="ob" style="display:flex;flex-direction:column;min-height:100%"><div class="row" style="margin-top:20px;gap:12px"><svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#20334D"/><circle cx="50" cy="50" r="32" fill="none" stroke="#fff" stroke-width="3.2"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M50 22.5v3.5M50 74v3.5M22.5 50H26M74 50h3.5"/></g><path d="M50 30a10 10 0 0 1 0 20a10 10 0 0 0 0 20" fill="none" stroke="#6FB1E8" stroke-width="4.6" stroke-linecap="round"/><circle cx="50" cy="50" r="2.4" fill="#fff"/></svg><div class="logo" style="letter-spacing:3px;font-size:18px">SELARAS</div></div>
  <h1>Aktivitas tertata,<br>kuliah lebih selaras.</h1><div class="sub" style="line-height:1.5">Atur tugas, jadwal, dan waktu istirahat agar harimu lebih seimbang.</div>
  <div style="margin-top:22px">${[["tugas","Kelola tugas kuliah","Catat tugas dan pantau deadline."],["jadwal","Susun jadwal harian","Lihat kegiatan dan waktu kosongmu."],["clock","Jaga waktu istirahat","Beri jeda di sela aktivitas kuliah."]].map(a=>`<div class="card"><div class="ico">${ic(a[0])}</div><div><div class="tt">${a[1]}</div><div class="meta">${a[2]}</div></div></div>`).join("")}</div>
- <div style="flex:1;min-height:30px"></div><button class="btn" onclick="S.ob=true;render()">Mulai</button><div class="sub" style="text-align:center;margin:12px 0 4px;font-size:12px">Tanpa akun. Langsung gunakan.</div></div>`}
+ <div style="flex:1;min-height:30px"></div><button class="btn" onclick="startApp()">Mulai</button><div class="sub" style="text-align:center;margin:12px 0 4px;font-size:12px">Tanpa akun. Langsung gunakan.</div></div>`}
 
-function vHome(){const ev=dayEv(S.sel),u=upc().slice(0,2),isT=S.sel===TODAY;
- return hdr()+`<h1 style="margin-top:14px">Halo, ${esc(S.prof.nama.trim().split(" ")[0]||"Mahasiswa")}!</h1><div class="sub">Selamat datang di Selaras.</div>`+week()+
- `<div class="st"><h2><i class="dot"></i>Tugas Terdekat</h2><button class="lnk" onclick="go('tugas')">Lihat semua ›</button></div>`+
- (u.length?u.map(tcard).join(""):emptyT("Belum ada tugas","Catat tugas kuliahmu agar deadline tidak terlewat.","+ Tambah Tugas","openV('task')"))+
- `<div class="st"><h2><i class="dot kg"></i>${isT?"Kegiatan Hari Ini":"Kegiatan "+fmt(S.sel,1).split(",")[0]}</h2><button class="btn sm" onclick="openV('sched')">+ Tambah</button></div>`+
- (ev.length?ev.map(scard).join(""):emptyT("Belum ada kegiatan","Susun jadwal kuliah dan waktu istirahat di tanggal ini.","+ Tambah Jadwal","openV('sched')"))}
+function vHome(){const ev=dayEv(S.sel),isT=S.sel===TODAY,u=isT?upc().slice(0,2):S.tasks.filter(t=>t.d===S.sel).sort((a,b)=>a.w.localeCompare(b.w));
+ return hdr()+`${greetCard()}`+week()+homeSummary()+
+ `<div class="st"><h2><i class="dot"></i>${isT?"Tugas Terdekat":"Tugas Tenggat "+dlab(S.sel)}</h2><button class="lnk" onclick="go('tugas')">Lihat semua ›</button></div>`+
+ (u.length?u.map(tcard).join(""):isT?emptyT("Belum ada tugas","Catat tugas kuliahmu agar deadline tidak terlewat.","+ Tambah Tugas","openV('task')"):emptyT("Tidak ada tugas","Tidak ada tugas yang jatuh tempo pada "+dlab(S.sel)+".","Lihat Semua Tugas","go('tugas')"))+
+ `<div class="st"><h2><i class="dot kl"></i>${isT?"Agenda Hari Ini":"Agenda "+dlab(S.sel)}</h2><button class="btn sm" onclick="addChoose()">+ Tambah</button></div>`+
+ agendaHtml(S.sel)}
 
-function vJadwal(){const ev=dayEv(S.sel);return hdr()+`<h1 style="margin-top:14px">Jadwal Kegiatan</h1><div class="sub">Atur agenda kuliah dan waktu istirahat harianmu.</div>`+week()+
- `<div class="st"><h2><i class="dot kg"></i>Agenda ${S.sel===TODAY?"Hari Ini":fmt(S.sel,1).split(",")[0]} <small>(${ev.length} sesi)</small></h2><button class="btn sm" onclick="openV('sched')">+ Tambah</button></div>`+
- (ev.length?ev.map(scard).join(""):emptyT("Agenda masih kosong","Belum ada kegiatan di "+fmt(S.sel)+".","+ Tambah Jadwal","openV('sched')"))}
+function vJadwal(){const ev=dayEv(S.sel),hd=hdr()+`<h1 style="margin-top:14px">Jadwal</h1><div class="sub">Kuliah mingguan dan kegiatan, dalam satu tempat.</div><div class="tabs t4">${["Agenda","Kuliah","Kegiatan","Selesai"].map(k=>`<button class="${S.jt===k?"on":""}" onclick="S.jt='${k}';render()">${k}</button>`).join("")}</div>`;
+ if(S.jt==="Kuliah")return hd+kuliahView();
+ if(S.jt==="Selesai")return hd+finView();
+ if(S.jt==="Kegiatan")return hd+kegiatanView();
+ return hd+week()+`<div class="st"><h2><i class="dot kl"></i>Agenda ${dlab(S.sel)} <small>(${dayEv(S.sel).filter(x=>!isDone(x,S.sel)).length} sesi)</small></h2><button class="btn sm" onclick="addChoose()">+ Tambah</button></div>`+agendaHtml(S.sel)+tugasHari()}
 
-function vTugas(){const wk=mon(S.sel===TODAY?TODAY:TODAY),we=add(wk,6),all=S.tasks;
- const L={"Minggu Ini":upc().filter(t=>t.d>=wk&&t.d<=we),Mendatang:upc(),Selesai:all.filter(t=>t.done)},l=L[S.tf];
- return hdr()+`<h1 style="margin-top:14px">Daftar Tugas</h1><div class="sub">Pantau tenggat waktu dan kelola tugas kuliahmu.</div>
- <div class="tabs">${Object.keys(L).map(k=>`<button class="${S.tf===k?"on":""}" onclick="S.tf='${k}';render()">${k}${k!=="Minggu Ini"?" ("+L[k].length+")":""}</button>`).join("")}</div>
- <div class="st"><h2><i class="dot" ${S.tf==="Selesai"?'style="background:var(--grn)"':""}></i>${S.tf==="Selesai"?"Tugas Selesai":"Tenggat Terdekat"} <small>(${l.length} tugas)</small></h2><button class="btn sm" onclick="openV('task')">+ Tambah</button></div>`+
- (S.tf==="Selesai"&&l.length?`<button class="btn redsoft" style="margin-top:0" onclick="clearDone()">Hapus semua tugas selesai</button>`:"")+(l.length?l.map(tcard).join(""):emptyT(S.tf==="Selesai"?"Belum ada tugas selesai":"Belum ada tugas","Ketuk Tambah untuk mencatat tugas pertamamu.","+ Tambah Tugas","openV('task')"))}
+function tugasListHtml(){const T=nowISO(),we=add(T,6),q=(S.q||"").toLowerCase().trim();
+ let l=S.tf==="Selesai"?S.tasks.filter(t=>t.done):S.tf==="7 Hari ke Depan"?upc().filter(t=>t.d<=we):upc().filter(t=>t.d>we);
+ if(q)l=l.filter(t=>(t.j+" "+t.mk).toLowerCase().includes(q));
+ if(!l.length)return q?emptyT("Tidak ditemukan","Tidak ada tugas yang cocok dengan pencarianmu.","Hapus Pencarian","S.q='';render()/*tugas*/"):emptyT(S.tf==="Selesai"?"Belum ada tugas selesai":"Belum ada tugas","Ketuk Tambah untuk mencatat tugas pertamamu.","+ Tambah Tugas","openV('task')");
+ let h=S.tf==="Selesai"?`<button class="btn redsoft" style="margin-top:0" onclick="clearDone()">Hapus semua tugas selesai</button>`:"",last="";
+ for(const t of l){if(S.tf!=="Selesai"){const g=t.d<T?"Terlambat":t.d===T?"Hari Ini":t.d===add(T,1)?"Besok":fmt(t.d,1);if(g!==last){last=g;h+=`<div class="lab" style="margin:16px 0 0;font-size:12px;${g==="Terlambat"?"color:var(--red)":""}">${g}</div>`}}h+=tcard(t)}return h}
+function vTugas(){const we=add(nowISO(),6),L={"7 Hari ke Depan":upc().filter(t=>t.d<=we),Mendatang:upc().filter(t=>t.d>we),Selesai:S.tasks.filter(t=>t.done)};
+ return hdr()+`<h1 style="margin-top:14px">Daftar Tugas</h1><div class="sub">Pantau tenggat waktu dan kelola tugas kuliahmu.</div><div class="fld" style="margin-top:12px;padding:8px 14px"><input id="q" type="search" placeholder="Cari tugas atau mata kuliah" value="${esc(S.q||"")}" oninput="S.q=this.value;$('tl').innerHTML=tugasListHtml()" aria-label="Cari tugas"></div>
+ <div class="tabs t3">${Object.keys(L).map(k=>`<button class="${S.tf===k?"on":""}" onclick="S.tf='${k}';render()">${k} (${L[k].length})</button>`).join("")}</div>
+ <div class="st"><h2><i class="dot" ${S.tf==="Selesai"?'style="background:var(--grn)"':""}></i>${S.tf==="Selesai"?"Tugas Selesai":"Tenggat Terdekat"} <small>(${L[S.tf].length} tugas)</small></h2><button class="btn sm" onclick="openV('task')">+ Tambah</button></div>${S.tf==="7 Hari ke Depan"?`<div class="meta" style="margin-top:6px;line-height:1.5">Tenggat sampai ${fmt(we,1).replace(/ \d{4}$/,"")}, termasuk yang sudah terlambat.</div>`:S.tf==="Mendatang"?`<div class="meta" style="margin-top:6px;line-height:1.5">Tenggat mulai ${fmt(add(we,1),1).replace(/ \d{4}$/,"")} dan seterusnya.</div>`:""}<div id="tl">${tugasListHtml()}</div>`}
 
 function vProfil(){const p=S.prof,s=S.set;return hdr()+`<h1 style="margin-top:14px">Profil Mahasiswa</h1><div class="sub">Informasi akademik dan pengaturan preferensi jadwal.</div>
- <div class="card"><div class="row"><div class="av">${ini()}</div><div><div class="tt" style="font-size:15px">${esc(p.nama||"Mahasiswa")}</div><div class="meta">NIM: ${esc(p.nim||"belum diisi")}</div>${p.prodi||p.sem?`<span class="tag" style="display:inline-block;margin-top:6px">${esc(p.prodi||"Prodi")} • Sem. ${esc(p.sem||"-")}</span>`:""}</div></div>
+ <div class="card"><div class="row"><div class="av">${avIn(p.foto)}</div><div><div class="tt" style="font-size:15px">${esc(p.nama||"Mahasiswa")}</div><div class="meta">NIM: ${esc(p.nim||"belum diisi")}</div>${p.prodi||p.sem?`<span class="tag" style="display:inline-block;margin-top:6px">${esc(p.prodi||"Prodi")} • Sem. ${esc(p.sem||"-")}</span>`:""}</div></div>
  <div class="dl"><span class="lab">Data Akun Mahasiswa</span><button class="btn sm sec" onclick="openV('prof')">Edit Profil</button></div></div>
  <div class="st"><span class="lab">INFORMASI AKADEMIK</span></div><div class="card" style="margin-top:8px"><div class="lab">Fakultas &amp; Kampus</div><div class="tt" style="margin-top:3px;color:${p.fak?"inherit":"var(--mut)"}">${esc(p.fak||"Belum diisi")}</div></div>
  <div class="st"><span class="lab">PREFERENSI WAKTU &amp; ISTIRAHAT</span></div><div class="card" style="padding:2px 14px">
@@ -161,19 +212,13 @@ function vProfil(){const p=S.prof,s=S.set;return hdr()+`<h1 style="margin-top:14
  <div class="set" onclick="alarmSet()"><div><div class="tt">Alarm Jadwal Kegiatan</div><div class="meta">${s.alarm?leadLbl(s.lead)+" sebelum kegiatan":"Nonaktif"}</div></div><button class="sw ${s.alarm?"on":""}" onclick="event.stopPropagation();togAlarm()" aria-label="Alarm kegiatan"></button></div>
  <div class="set" onclick="tAlarmSet()"><div><div class="tt">Alarm Tenggat Tugas</div><div class="meta">${s.talarm?tLbl(s.tlead)+" sebelum tenggat":"Nonaktif"}</div></div><button class="sw ${s.talarm?"on":""}" onclick="event.stopPropagation();togTAlarm()" aria-label="Alarm tugas"></button></div>
  <div class="set" onclick="rest()"><div><div class="tt">Jeda Waktu Istirahat</div><div class="meta">${s.rest?"Minimal "+s.gap+" menit antar kuliah":"Nonaktif"}</div></div><button class="sw ${s.rest?"on":""}" onclick="event.stopPropagation();S.set.rest=!S.set.rest;render()" aria-label="Jeda istirahat"></button></div>
+ <div class="set" onclick="openV('alarmset')"><div><div class="tt">Suara, Getar &amp; Notifikasi</div><div class="meta">${sndLbl()} • Getar ${s.vib?"aktif":"mati"}</div></div><span class="meta" style="margin:0 0 0 auto">›</span></div>
  <div class="set" onclick="themeSet()"><div><div class="tt">Tampilan</div><div class="meta">${themeLbl()}</div></div><span class="meta" style="margin:0 0 0 auto">›</span></div></div>
  <div class="card"><div class="row" style="gap:8px;font-weight:700;font-size:14px">${ic("bell").replace("18px","16px")}Tentang SELARAS</div><div class="meta" style="margin-top:8px;line-height:1.5">Sistem Manajemen Jadwal dan Kapasitas Energi Mahasiswa v1.0. Dirancang membantu ritme aktivitas kuliah dan istirahat agar seimbang dan teratur.</div></div>
- <div class="st"><span class="lab">CADANGAN DATA</span></div><div class="card" style="margin-top:8px"><div class="meta" style="line-height:1.5">Data tersimpan di browser ini. Simpan berkas cadangan agar aman saat ganti HP atau membersihkan browser.</div><div class="two" style="margin-top:12px"><button class="btn sec" style="margin:0" onclick="exportData()">Simpan ke Berkas</button><button class="btn sec" style="margin:0" onclick="$('imp').click()">Pulihkan Data</button></div><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="impFile(this)"></div>
- <button class="btn sec" onclick="testAlarm()">Coba bunyi alarm</button>
- <button class="btn sec" style="margin-top:10px" onclick="demo()">Isi dengan data contoh</button>
  <button class="ghost" onclick="resetApp()">Atur ulang aplikasi (tampilan pertama kali)</button>`}
 
 function rem(){sheet(`<h2>Pengingat deadline</h2><div class="sub">Ingatkan sebelum tenggat tugas.</div><div class="chips">${[1,3,7].map(n=>`<button class="${S.set.remH===n?"on":""}" onclick="S.set.remH=${n};S.set.rem=true;closeSheet();toast('Pengingat H-${n} disimpan');render()">H-${n} hari</button>`).join("")}</div>`)}
 function rest(){sheet(`<h2>Jeda waktu istirahat</h2><div class="sub">Jeda minimal antar kuliah.</div><div class="chips">${[15,30,45,60].map(n=>`<button class="${S.set.gap===n?"on":""}" onclick="S.set.gap=${n};S.set.rest=true;closeSheet();toast('Jeda minimal ${n} menit disimpan');render()">${n} menit</button>`).join("")}</div>`)}
-function demo(){S.prof={nama:"Vicky Andika",nim:"2407044",prodi:"Sistem Informasi",sem:"5",fak:"Fakultas Ilmu Komputer ITG"};
- S.tasks=[["Pemrograman Web Lanjut","Implementasi REST API & Autentikasi JWT","Kelompok",TODAY,"23:59"],["Sistem Basis Data","Laporan Normalisasi Skema & Relasi Tabel","Individu",add(TODAY,2),"18:00"],["Jaringan Komputer","Simulasi Konfigurasi Subnetting Cisco Packet Tracer","Individu",add(TODAY,4),"21:00"]].map((a,i)=>({id:100+i,mk:a[0],j:a[1],tipe:a[2],d:a[3],w:a[4],note:"",done:false}));
- S.sched=[["Kuliah Teori","Kuliah Sistem Basis Data",TODAY,"08:00","09:40","Ruang Teori 302 • Gedung Fasilkom"],["Istirahat","Waktu Istirahat & Makan Siang",TODAY,"11:30","13:00","Kantin Kampus"],["Praktikum","Praktikum Jaringan Komputer",TODAY,"13:30","15:10","Laboratorium Jaringan 2"],["Kuliah Teori","Kecerdasan Buatan (AI)",add(TODAY,1),"10:00","11:40","Ruang 204 • Gedung B Fasilkom"]].map((a,i)=>({id:200+i,kat:a[0],j:a[1],d:a[2],a:a[3],b:a[4],l:a[5],note:""}));
- S.tasks[0].subs=[{id:1,t:"Rancang endpoint",done:true},{id:2,t:"Implementasi JWT",done:false},{id:3,t:"Uji dengan Postman",done:false}];S.sched[0].rep="weekly";S.nid=300;toast("Data contoh dimuat");render()}
 function resetApp(){sheet(`<h2>Atur ulang aplikasi?</h2><div class="sub" style="margin:6px 0 16px">Semua data dihapus dan aplikasi kembali seperti pertama kali dibuka.</div><div class="two"><button class="btn sec" style="margin:0" onclick="closeSheet()">Batal</button><button class="btn red" style="margin:0" onclick="closeSheet();S=fresh();render()">Atur Ulang</button></div>`)}
 
 function head(t){return `<div class="hd"><button class="round" onclick="back()" aria-label="Kembali">${ic("back")}</button><b>${t}</b><button onclick="back()">Batal</button></div>`}
@@ -183,56 +228,78 @@ const segm=(l,id,a,v)=>`<div class="fld"><div class="lab">${l}</div><div class="
 const gv=id=>$(id).value.trim(),gs=id=>$(id).querySelector(".on").dataset.v;
 
 function vForm(){const{t,id}=S.view;
+ if(t==="help"){const B=(h,t2)=>`<div class="card" style="margin-top:12px"><h2 style="font-size:15px">${h}</h2><div class="meta" style="line-height:1.6;margin-top:6px;font-size:13px">${t2}</div></div>`;
+ return head("Panduan").replace(">Batal<",">Tutup<")+`<div class="sub" style="margin:0 2px">Ringkasan cara memakai SELARAS.</div>`+
+ B("Tiga jenis catatan","<b>Kuliah</b>: jadwal mata kuliah yang berulang tiap minggu pada hari dan jam yang sama (menu Jadwal, tab Kuliah).<br><b>Kegiatan</b>: acara bertanggal seperti rapat, seminar, atau kuliah tambahan yang hanya sekali (menu Jadwal, tab Kegiatan).<br><b>Tugas</b>: pekerjaan yang punya tenggat (menu Tugas).")+
+ B("Menambah, mengubah, menghapus","Ketuk <b>+ Tambah</b> untuk membuat baru. Di setiap kartu ada ikon pensil untuk mengubah dan tempat sampah untuk menghapus. Penghapusan selalu meminta konfirmasi.")+
+ B("Memilih tanggal","Ketuk tanggal pada strip untuk melihat agenda dan tugas hari itu. Ketuk nama bulan untuk membuka kalender, dan ketuk <b>Hari ini</b> untuk kembali.")+
+ B("Tab 7 Hari ke Depan, Mendatang, dan Selesai","<b>7 Hari ke Depan</b>: dari hari ini sampai 6 hari ke depan, termasuk tugas yang terlambat.<br><b>Mendatang</b>: setelah 7 hari itu.<br><b>Selesai</b>: riwayat. Satu item hanya muncul di satu tab.")+
+ B("Menyelesaikan tugas","Ketuk centang hijau, lalu tugas pindah ke tab Selesai. Salah centang? Ketuk tanda X lalu pilih Ya. Tugas besar bisa dipecah menjadi sub-tugas.")+
+ B("Kuliah dan kegiatan yang selesai","Kuliah dan kegiatan pindah otomatis ke Jadwal, tab Selesai (ada tab Kuliah dan tab Kegiatan) setelah jam selesainya lewat. Mau menandai lebih awal? Ketuk centang hijau di kartunya, lalu ketuk Urungkan kalau salah. Kuliah tambahan sekali saja: tulis sebagai Kegiatan dengan kategori Kuliah Tambahan.")+
+ B("Alarm, suara, dan getar","Atur waktu pengingat di setiap form. Suara, getar, dan izin notifikasi ada di Profil, menu Suara, Getar &amp; Notifikasi. Alarm berbunyi saat aplikasi sedang terbuka.")+
+ B("Arti warna","Biru: kuliah. Ungu: kegiatan. Oranye: tugas. Titik berwarna di samping nama: warna mata kuliah. Hijau: selesai. Merah: hapus.")+
+ B("Data tersimpan di mana","Data hanya tersimpan di browser perangkat ini. Jangan membersihkan data browser atau menghapus aplikasi kalau ingin datanya tetap ada.")+`<div style="height:12px"></div>`}
+ if(t==="kuliah"){WC=null;const x=S.kuliah.find(y=>y.id===id)||{j:"",h:wd(S.sel),a:"",b:"",l:"",dosen:"",from:S.sel,until:"",note:"",alarm:true};
+ return head(id?"Edit Kuliah":"Tambah Kuliah")+'<div class="sub" style="margin:0 2px 4px;line-height:1.5">Kuliah = jadwal mata kuliah yang berulang setiap minggu pada hari dan jam yang sama.</div>'+f("Mata Kuliah","f1",x.j,"Misal: Sistem Basis Data")+wcRow(id?MKC.indexOf(mkColor(x.j)):-1)+sel("Hari","f2",HR,HR[x.h])+`<div class="two">${f("Jam Mulai","f4",x.a,"","time")}${f("Jam Selesai","f5",x.b,"","time")}</div>`+f("Ruang / Lokasi","f6",x.l,"Misal: Ruang Teori 302")+f("Dosen (opsional)","f11",x.dosen,"Misal: Dr. Hendra Saputra")+`<div class="two">${f("Berlaku mulai","f12",x.from,"","date")}${f("Sampai (opsional)","f10",x.until,"","date")}</div><div class="fld"><div class="lab">Catatan</div><textarea id="f7" rows="2" placeholder="Misal: Bawa laptop">${esc(x.note||"")}</textarea></div>${alarmFld(x,"kuliah")}<div class="err" id="err"></div><button class="btn" style="margin-top:0" onclick="saveKuliah(${id})">${id?"Simpan Perubahan":"Simpan Kuliah"}</button>`+(id?`<button class="ghost red" onclick="del('kuliah',${id})">Hapus Kuliah Ini</button>`:"")}
+ if(t==="alarmset"){const ok="Notification" in window,pm=ok?Notification.permission:"none",vs="vibrate" in navigator;
+ const nt={granted:"Aktif. Pengingat juga muncul sebagai notifikasi saat SELARAS berada di latar belakang.",denied:"Diblokir. Buka Pengaturan HP, pilih Chrome atau aplikasi SELARAS, lalu izinkan notifikasi.",default:"Belum diizinkan. Ketuk tombol di bawah untuk mengizinkan.",none:"Tidak didukung di browser ini."}[pm];
+ const rows=[["bip","Bip (bawaan)"],["lonceng","Lonceng"],["digital","Digital"],["lembut","Lembut"],["senyap","Senyap (tanpa suara)"]].map(a=>`<div class="set" onclick="pickSnd('${a[0]}')"><div class="tt">${a[1]}</div><span class="rad ${S.set.sound===a[0]?"on":""}"></span></div>`).join("");
+ return head("Suara, Getar & Notifikasi")+`<div class="card"><h2 style="font-size:15px">Notifikasi HP</h2><div class="meta" style="line-height:1.5;margin-top:6px">${nt}</div>${pm==="default"?`<button class="btn sm" style="margin-top:10px" onclick="reqNotif()">Izinkan Notifikasi</button>`:""}<div class="meta" style="line-height:1.5;margin-top:10px">Nada, gaya tampilan, dan getar notifikasi bisa diubah di Pengaturan HP pada bagian Notifikasi untuk Chrome atau aplikasi SELARAS.</div></div>
+ <div class="card" style="padding:4px 14px"><div class="set"><div><div class="tt">Getar</div><div class="meta">${vs?"Getar saat alarm berbunyi":"Tidak didukung di perangkat ini (hanya Android)"}</div></div><button class="sw ${S.set.vib?"on":""}" onclick="togVib()" aria-label="Getar"></button></div><div style="padding:10px 0 12px"><div class="chips" style="margin-top:0">${[["pendek","Pendek"],["sedang","Sedang"],["panjang","Panjang"]].map(a=>`<button class="${S.set.vibPat===a[0]?"on":""}" onclick="setVib('${a[0]}')">${a[1]}</button>`).join("")}</div></div></div>
+ <div class="card" style="padding:4px 14px"><div class="tt" style="padding:12px 0 2px">Suara alarm</div>${rows}<div class="set" onclick="berkasSnd()"><div><div class="tt">Dari berkas HP</div><div class="meta">${esc(S.set.soundName||"Belum ada berkas dipilih")}</div></div><button class="btn sm sec" style="margin-left:auto" onclick="event.stopPropagation();$('snd').click()">Pilih Berkas</button><span class="rad ${S.set.sound==="berkas"?"on":""}" style="margin-left:0"></span></div></div>
+ <input type="file" id="snd" accept="audio/*" style="display:none" onchange="pickSound(this)"><button class="btn" onclick="testAlarm()">Coba Alarm</button><div class="meta" style="margin-top:10px;line-height:1.5;text-align:center">Suara berhenti saat alarm ditutup atau setelah 15 detik.</div>`}
  if(t==="notif"){const n=notifs();return head("Notifikasi")+(n.length?n.map(x=>`<div class="card evt" onclick="openV('task',${x.id})"><div class="ico">${ic("bell")}</div><div><div class="tt">${esc(x.j)}</div><div class="meta">Deadline ${fmt(x.d,1)} pukul ${x.w} WIB</div></div></div>`).join(""):`<div class="card empty"><b>Belum ada pemberitahuan</b><p>${S.set.rem?"Pengingat akan muncul saat ada tugas yang mendekati deadline.":"Pengingat deadline sedang nonaktif. Aktifkan di Profil."}</p></div>`)}
- if(t==="task"){const x=S.tasks.find(y=>y.id===id)||{mk:"",j:"",tipe:"Individu",d:"",w:"23:59",note:"",done:false};SUBS=(x.subs||[]).map(q=>({...q}));
-  return head(id?"Edit Tugas":"Tambah Tugas")+f("Mata Kuliah","f1",x.mk,"Misal: Pemrograman Web Lanjut")+f("Nama Tugas","f2",x.j,"Misal: Implementasi REST API &amp; JWT")+segm("Tipe Tugas","f3",["Individu","Kelompok"],x.tipe)+f("Tanggal Deadline","f4",x.d,"","date")+f("Waktu Deadline","f5",x.w,"","time")+
+ if(t==="task"){const x=S.tasks.find(y=>y.id===id)||{mk:"",j:"",tipe:"Individu",d:"",w:"23:59",note:"",done:false};SUBS=(x.subs||[]).map(q=>({...q}));WC=null;
+  return head(id?"Edit Tugas":"Tambah Tugas")+'<div class="sub" style="margin:0 2px 4px;line-height:1.5">Tugas = pekerjaan yang punya tenggat, seperti laporan, kuis, atau makalah.</div>'+f("Mata Kuliah","f1",x.mk,"Misal: Pemrograman Web Lanjut")+wcRow(id?MKC.indexOf(mkColor(x.mk)):-1)+f("Nama Tugas","f2",x.j,"Misal: Implementasi REST API &amp; JWT")+segm("Tipe Tugas","f3",["Individu","Kelompok"],x.tipe)+f("Tanggal Deadline","f4",x.d,"","date")+f("Waktu Deadline","f5",x.w,"","time")+
   `<div class="fld"><div class="lab">Sub-tugas (opsional)</div><div class="subf" id="subf"></div><div class="addrow"><input id="f9" placeholder="Tambah langkah, misal: Buat kerangka" onkeydown="if(event.key==='Enter'){event.preventDefault();subAdd()}"><button class="btn sm" onclick="subAdd()">Tambah</button></div></div><div class="fld"><div class="lab">Instruksi / Catatan Pengumpulan</div><textarea id="f6" rows="2" placeholder="Misal: Format PDF, submit di portal e-learning kampus">${esc(x.note||"")}</textarea></div>`+(id?segm("Status Pengerjaan","f7",["Belum Selesai","Tandai Selesai"],x.done?"Tandai Selesai":"Belum Selesai"):"")+
-  `<div class="fld"><div class="row sb"><div><div class="lab">Pengingat Tenggat</div><div style="font-size:13px;font-weight:600;margin-top:3px">${tLbl(S.set.tlead)} sebelum tenggat${S.set.talarm?"":" (alarm nonaktif di Profil)"}</div></div><button class="sw ${x.alarm!==false?"on":""}" id="f8" onclick="this.classList.toggle('on')" aria-label="Pengingat tenggat"></button></div></div><div class="err" id="err"></div><button class="btn" style="margin-top:0" onclick="saveTask(${id})">${id?"Simpan Perubahan":"Simpan Tugas"}</button>`+(id?`<button class="ghost red" onclick="del('task',${id})">Hapus Tugas Ini</button>`:"")}
+  `${taskAlarmFld(x)}<div class="err" id="err"></div><button class="btn" style="margin-top:0" onclick="saveTask(${id})">${id?"Simpan Perubahan":"Simpan Tugas"}</button>`+(id?`<button class="ghost red" onclick="del('task',${id})">Hapus Tugas Ini</button>`:"")}
  if(t==="sched"){const x=S.sched.find(y=>y.id===id)||{kat:"",j:"",d:S.sel,a:"",b:"",l:"",note:""};
-  return head(id?"Edit Jadwal":"Tambah Jadwal")+f("Kategori Kegiatan","f1",x.kat,"Misal: Kuliah Teori")+f("Nama Kegiatan","f2",x.j,"Misal: Kuliah Sistem Basis Data")+f("Tanggal Pelaksanaan","f3",x.d,"","date")+
+  return head(id?"Edit Kegiatan":"Tambah Kegiatan")+'<div class="sub" style="margin:0 2px 4px;line-height:1.5">Kegiatan = acara bertanggal di luar jadwal kuliah, seperti rapat, seminar, atau belajar kelompok. Kuliah mingguan ditambahkan di tab Kuliah. Kuliah tambahan yang hanya sekali ditulis di sini, dengan kategori Kuliah Tambahan.</div>'+f("Kategori Kegiatan","f1",x.kat,"Misal: Rapat Himpunan")+f("Nama Kegiatan","f2",x.j,"Misal: Rapat Evaluasi Program Kerja")+f("Tanggal Pelaksanaan","f3",x.d,"","date")+
   `<div class="two">${f("Jam Mulai","f4",x.a,"","time")}${f("Jam Selesai","f5",x.b,"","time")}</div>`+f("Lokasi / Ruang Kuliah","f6",x.l,"Misal: Ruang 204 • Gedung B")+
-  `${segm("Pengulangan","f9",["Sekali","Setiap Minggu"],x.rep==="weekly"?"Setiap Minggu":"Sekali")}${f("Berakhir pada (opsional)","f10",x.until||"","","date")}<div class="fld"><div class="lab">Catatan Pendukung</div><textarea id="f7" rows="2" placeholder="Misal: Bawa modul materi bab 4 &amp; laptop">${esc(x.note||"")}</textarea></div><div class="fld"><div class="row sb"><div><div class="lab">Alarm Pengingat</div><div style="font-size:13px;font-weight:600;margin-top:3px">${leadLbl(S.set.lead)} sebelum kegiatan${S.set.alarm?"":" (alarm nonaktif di Profil)"}</div></div><button class="sw ${x.alarm!==false?"on":""}" id="f8" onclick="this.classList.toggle('on')" aria-label="Alarm pengingat"></button></div></div><div class="err" id="err"></div><button class="btn" style="margin-top:0" onclick="saveSched(${id})">${id?"Simpan Perubahan":"Simpan Jadwal Kegiatan"}</button>`+(id?`<button class="ghost red" onclick="del('sched',${id})">Hapus Jadwal Ini</button>`:"")}
- const p=S.prof;return head("Edit Profil")+`<div style="text-align:center;margin:8px 0"><div class="av" style="width:72px;height:72px;margin:auto;font-size:24px">${ini()}</div><div class="sub" style="font-size:12px">Data profil lokal mahasiswa</div></div>`+f("Nama Lengkap","f1",p.nama,"Misal: Vicky Andika")+f("Nomor Induk Mahasiswa (NIM)","f2",p.nim,"Misal: 2407044")+f("Program Studi","f3",p.prodi,"Misal: Sistem Informasi")+sel("Semester Aktif","f4",["","1","2","3","4","5","6","7","8"],p.sem)+f("Fakultas &amp; Universitas / Institut","f5",p.fak,"Misal: Fakultas Ilmu Komputer ITG")+`<div class="err" id="err"></div><button class="btn" style="margin-top:0" onclick="saveProf()">Simpan Perubahan Profil</button>`}
+  `<div class="fld"><div class="lab">Catatan Pendukung</div><textarea id="f7" rows="2" placeholder="Misal: Bawa modul materi bab 4 &amp; laptop">${esc(x.note||"")}</textarea></div>${alarmFld(x,"kegiatan")}<div class="err" id="err"></div><button class="btn" style="margin-top:0" onclick="saveSched(${id})">${id?"Simpan Perubahan":"Simpan Kegiatan"}</button>`+(id?`<button class="ghost" onclick="toKuliah(${id})">Pindahkan ke tab Kuliah</button><button class="ghost red" onclick="del('sched',${id})">Hapus Kegiatan Ini</button>`:"")}
+ const p=S.prof;FOTO=p.foto||"";return head("Edit Profil")+`<div style="text-align:center;margin:8px 0"><div style="position:relative;width:96px;margin:auto"><div class="av" id="avf" style="width:96px;height:96px;font-size:30px">${avIn(FOTO)}</div><button class="camb" onclick="$('fin').click()" aria-label="Ganti foto profil">${ic("cam")}</button></div><input type="file" id="fin" accept="image/*" style="display:none" onchange="pickFoto(this)"><div class="row" style="justify-content:center;gap:16px;margin-top:10px"><button class="lnk" id="fadd" onclick="$('fin').click()">${FOTO?"Ganti Foto":"Tambah Foto"}</button><button class="lnk" id="fdel" style="color:var(--red);${FOTO?"":"display:none"}" onclick="delFoto()">Hapus Foto</button></div><div class="sub" style="font-size:12px;margin-top:6px">Foto hanya tersimpan di perangkat ini</div></div>`+f("Nama Lengkap","f1",p.nama,"Misal: Vicky Andika")+f("Nomor Induk Mahasiswa (NIM)","f2",p.nim,"Misal: 2407044")+f("Program Studi","f3",p.prodi,"Misal: Sistem Informasi")+sel("Semester Aktif","f4",["","1","2","3","4","5","6","7","8"],p.sem)+f("Fakultas &amp; Universitas / Institut","f5",p.fak,"Misal: Fakultas Ilmu Komputer ITG")+`<div class="err" id="err"></div><button class="btn" style="margin-top:0" onclick="saveProf()">Simpan Perubahan Profil</button>`}
 
 function clearDone(){sheet(`<h2>Hapus semua tugas selesai?</h2><div class="sub" style="margin:6px 0 16px">Hanya tugas di tab Selesai yang dihapus. Tugas yang belum selesai tetap aman.</div><div class="two"><button class="btn sec" style="margin:0" onclick="closeSheet()">Batal</button><button class="btn red" style="margin:0" onclick="S.tasks=S.tasks.filter(x=>!x.done);closeSheet();toast('Tugas selesai dihapus');render()">Hapus Semua</button></div>`)}
 function undo(id){sheet(`<h2>Tugas ini belum selesai?</h2><div class="sub" style="margin:6px 0 16px">Pilih Ya untuk mengembalikan tugas ke daftar Mendatang. Pilih Tidak agar tetap di Selesai.</div><div class="two"><button class="btn sec" style="margin:0" onclick="closeSheet()">Tidak</button><button class="btn" style="margin:0" onclick="S.tasks.find(x=>x.id===${id}).done=false;closeSheet();toast('Tugas dikembalikan ke Mendatang');render()">Ya</button></div>`)}
-function toggle(id){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;toast(t.done?"Tugas selesai, dipindah ke tab Selesai":"Tugas dikembalikan ke Mendatang");render()}
-function saveTask(id){const o={mk:gv("f1"),j:gv("f2"),tipe:gs("f3"),d:$("f4").value,w:$("f5").value,note:gv("f6"),alarm:$("f8").classList.contains("on")};
+function celebrate(ev,n){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const ph=document.querySelector(".phone"),pr=ph.getBoundingClientRect(),r=ev&&ev.currentTarget?ev.currentTarget.getBoundingClientRect():null,x=r?r.left+r.width/2-pr.left:pr.width/2,y=r?r.top+r.height/2-pr.top:pr.height/3,cols=["#D9822B","#7F77DD","#3B82C4","#2E8B63","#D4537E","#E0A21F"];
+ for(let i=0;i<n;i++){const e=document.createElement("i"),a=Math.random()*Math.PI*2,d=50+Math.random()*90;e.className="cf";e.style.cssText=`left:${x}px;top:${y}px;background:${cols[i%cols.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-40}px;--rot:${Math.round(Math.random()*540)}deg`;ph.appendChild(e);setTimeout(()=>e.remove(),900)}}catch(e){}}
+function toggle(id,ev){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;
+ if(t.done){celebrate(ev,22);const left=S.tasks.filter(x=>!x.done&&x.d<=nowISO()).length;toast(left?"Mantap! Tugas selesai dan pindah ke tab Selesai":"Semua tugas yang jatuh tempo sudah selesai. Kerja bagus!")}else toast("Tugas dikembalikan ke Mendatang");render()}
+function saveTask(id){const o={mk:gv("f1"),j:gv("f2"),tipe:gs("f3"),d:$("f4").value,w:$("f5").value,note:gv("f6"),alarm:$("f8").classList.contains("on"),lead:readLead()};
  if(!o.mk||!o.j||!o.d||!o.w){$("err").textContent="Mata kuliah, nama tugas, tanggal, dan waktu wajib diisi.";return}
- const pend=gv("f9");if(pend)SUBS.push({id:Date.now(),t:pend,done:false});o.subs=SUBS.map(q=>({...q}));
+ wcSave(o.mk);const pend=gv("f9");if(pend)SUBS.push({id:Date.now(),t:pend,done:false});o.subs=SUBS.map(q=>({...q}));
  if(id){const t=S.tasks.find(x=>x.id===id);Object.assign(t,o,{done:gs("f7")==="Tandai Selesai"})}else S.tasks.push({id:S.nid++,done:false,...o});
- S.view=null;toast(id?"Perubahan tugas disimpan":"Tugas berhasil disimpan");render()}
-function saveSched(id,force){const o={kat:gv("f1"),j:gv("f2"),d:$("f3").value,a:$("f4").value,b:$("f5").value,l:gv("f6"),note:gv("f7"),alarm:$("f8").classList.contains("on"),rep:gs("f9")==="Setiap Minggu"?"weekly":"",until:gs("f9")==="Setiap Minggu"?$("f10").value:""};
+ S.view=null;if(!o.done&&!(S.tasks.find(x=>x.id===id)||{}).done){S.tf=o.d<=add(nowISO(),6)?"7 Hari ke Depan":"Mendatang"}toast(id?"Perubahan tugas disimpan":"Tugas berhasil disimpan");render()}
+function saveSched(id,force,sk){const o={kat:gv("f1"),j:gv("f2"),d:$("f3").value,a:$("f4").value,b:$("f5").value,l:gv("f6"),note:gv("f7"),alarm:$("f8").classList.contains("on"),lead:readLead()};
  if(!o.kat||!o.j||!o.d||!o.a||!o.b){$("err").textContent="Kategori, nama kegiatan, tanggal, dan jam wajib diisi.";return}
- if(mins(o.b)<=mins(o.a)){$("err").textContent="Jam selesai harus setelah jam mulai.";return}
- if(o.rep&&o.until&&o.until<o.d){$("err").textContent="Tanggal berakhir harus setelah tanggal mulai.";return}
+ if(badTime(o.a,o.b)){$("err").textContent="Jam selesai harus setelah jam mulai. Boleh melewati tengah malam, maksimal 12 jam.";return}
+ if(!sk&&/kuliah|praktikum/i.test(o.kat)&&!/tambahan|pengganti|ekstra|susulan|sekali/i.test(o.kat+" "+o.j)){kuliahHint(id);return}
  if(!force){const c=conflict(o,id);if(c){confSheet(c,id);return}}
- let w="";if(S.set.rest&&!/istirahat/i.test(o.kat))S.sched.forEach(s=>{if(s.id!==id&&occ(s,o.d)&&!/istirahat/i.test(s.kat)){const g=mins(o.a)>=mins(s.b)?mins(o.a)-mins(s.b):mins(s.a)>=mins(o.b)?mins(s.a)-mins(o.b):-1;if(g>=0&&g<S.set.gap)w=" Jeda dengan kegiatan lain kurang dari "+S.set.gap+" menit."}});
+ let w="";if(S.set.rest&&!/istirahat/i.test(o.kat))dayEv(o.d).forEach(s=>{if(s.id!==id&&!/istirahat/i.test(s.kat)){const g=mins(o.a)>=be(s.a,s.b)?mins(o.a)-be(s.a,s.b):mins(s.a)>=be(o.a,o.b)?mins(s.a)-be(o.a,o.b):-1;if(g>=0&&g<S.set.gap)w=" Jeda dengan kegiatan lain kurang dari "+S.set.gap+" menit."}});
  if(id)Object.assign(S.sched.find(x=>x.id===id),o);else S.sched.push({id:S.nid++,...o});
- S.sel=o.d;S.view=null;toast((id?"Perubahan jadwal disimpan.":"Jadwal berhasil disimpan.")+w);render()}
-function saveProf(){S.prof={nama:gv("f1"),nim:gv("f2"),prodi:gv("f3"),sem:$("f4").value,fak:gv("f5")};S.view=null;toast("Profil disimpan");render()}
-function del(k,id){sheet(`<h2>${k==="task"?"Hapus tugas ini?":"Hapus jadwal ini?"}</h2><div class="sub" style="margin:6px 0 16px">${k==="sched"&&(S.sched.find(x=>x.id===id)||{}).rep==="weekly"?"Semua pertemuan berulang ikut terhapus.":"Data yang dihapus tidak dapat dikembalikan."}</div><div class="two"><button class="btn sec" style="margin:0" onclick="closeSheet()">Batal</button><button class="btn red" style="margin:0" onclick="doDel('${k}',${id})">Hapus</button></div>`)}
-function doDel(k,id){if(k==="task")S.tasks=S.tasks.filter(x=>x.id!==id);else S.sched=S.sched.filter(x=>x.id!==id);closeSheet();S.view=null;toast("Berhasil dihapus");render()}
+ S.sel=o.d;S.view=null;S.jf=o.d<=add(nowISO(),6)?"7 Hari ke Depan":"Mendatang";if(isPast(o,o.d))S.js="Kegiatan";toast((id?"Perubahan jadwal disimpan.":"Jadwal berhasil disimpan.")+w);render()}
+function saveProf(){S.prof={nama:gv("f1"),nim:gv("f2"),prodi:gv("f3"),sem:$("f4").value,fak:gv("f5"),foto:FOTO};S.view=null;toast("Profil disimpan");render()}
+function del(k,id){const T={task:["Hapus tugas ini?","Data yang dihapus tidak dapat dikembalikan."],sched:["Hapus kegiatan ini?","Data yang dihapus tidak dapat dikembalikan."],kuliah:["Hapus kuliah ini?","Semua pertemuan mingguan mata kuliah ini ikut terhapus."]}[k];sheet(`<h2>${T[0]}</h2><div class="sub" style="margin:6px 0 16px">${T[1]}</div><div class="two"><button class="btn sec" style="margin:0" onclick="closeSheet()">Batal</button><button class="btn red" style="margin:0" onclick="doDel('${k}',${id})">Hapus</button></div>`)}
+function doDel(k,id){if(k==="task")S.tasks=S.tasks.filter(x=>x.id!==id);else if(k==="kuliah")S.kuliah=S.kuliah.filter(x=>x.id!==id);else S.sched=S.sched.filter(x=>x.id!==id);closeSheet();S.view=null;toast("Berhasil dihapus");render()}
 
-const leadLbl=m=>m>=60?(m/60)+" jam":m+" menit";
-function ring(){try{const C=window.AudioContext||window.webkitAudioContext,a=new C();[0,.4,.8].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.22)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
-function fireAlarm(s,min,test){ring();const w=(test?"Contoh alarm: ":"")+(min>0?min+" menit lagi":"segera dimulai");
- sheet(`<div style="text-align:center"><div class="ico" style="margin:0 auto 10px;width:48px;height:48px;border-radius:16px">${ic("bell")}</div><h2>Pengingat Kegiatan</h2><div class="tt" style="font-size:16px;margin-top:10px">${esc(s.j)}</div><div class="meta" style="font-size:13px">Mulai pukul ${s.a} • ${w}</div><div class="meta">${esc(s.l||"Lokasi belum diisi")}</div></div><div class="two" style="margin-top:18px"><button class="btn sec" style="margin:0" onclick="closeSheet()">Tutup</button><button class="btn" style="margin:0" onclick="closeSheet();S.sel='${s.d||TODAY}';go('jadwal')">Lihat Jadwal</button></div>`);
- try{if(!test&&"Notification" in window&&Notification.permission==="granted")new Notification("SELARAS: "+s.j,{body:"Mulai pukul "+s.a+" ("+w+")"})}catch(e){}}
+const leadLbl=m=>m>=1440?(m/1440)+" hari":m>=60?Math.floor(m/60)+" jam"+(m%60?" "+m%60:""):m+" menit";
+function fireAlarm(s,min,test){ring();const w=(test?"Contoh alarm: ":"")+(min>0?leftLbl(min):"segera dimulai");
+ sheet(`<div style="text-align:center"><div class="ico" style="margin:0 auto 10px;width:48px;height:48px;border-radius:16px">${ic("bell")}</div><h2>${s.tipe==="kuliah"?"Pengingat Kuliah":"Pengingat Kegiatan"}</h2><div class="tt" style="font-size:16px;margin-top:10px">${esc(s.j)}</div><div class="meta" style="font-size:13px">Mulai pukul ${s.a} • ${w}</div><div class="meta">${esc(s.l||"Lokasi belum diisi")}</div></div><div class="two" style="margin-top:18px"><button class="btn sec" style="margin:0" onclick="closeSheet()">Tutup</button><button class="btn" style="margin:0" onclick="closeSheet();S.sel='${s.d||TODAY}';S.jt='Agenda';go('jadwal')">Lihat Jadwal</button></div>`);
+ if(!test)notify("SELARAS: "+s.j,"Mulai pukul "+s.a+" ("+w+")")}
 function testAlarm(){fireAlarm({j:"Kuliah Sistem Basis Data",a:"08:00",l:"Ruang Teori 302"},Math.round(S.set.lead),true)}
 const nowISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const tLbl=m=>m>=1440?(m/1440)+" hari":m>=60?(m/60)+" jam":m+" menit";
+const tLbl=leadLbl;
 const leftLbl=m=>m>=1440?Math.round(m/1440)+" hari lagi":m>=60?Math.round(m/60)+" jam lagi":m+" menit lagi";
-function checkAlarms(){if(!S.ob||$("ov").classList.contains("show"))return;if(S.fired.length>300)S.fired=S.fired.slice(-200);const now=Date.now(),t0=nowISO();
- if(S.set.alarm)for(const dd of[t0,add(t0,1)])for(const s of S.sched){if(s.alarm===false||!occ(s,dd))continue;const st=new Date(dd+"T"+s.a+":00").getTime(),k="e|"+s.id+"|"+dd+"|"+s.a+"|"+S.set.lead;
-  if(now>=st-S.set.lead*6e4&&now<st&&!S.fired.includes(k)){S.fired.push(k);save();fireAlarm({...s,d:dd},Math.ceil((st-now)/6e4));return}}
- if(S.set.talarm)for(const t of S.tasks){if(t.done||t.alarm===false)continue;const du=new Date(t.d+"T"+t.w+":00").getTime(),k="t|"+t.id+"|"+t.d+"|"+t.w+"|"+S.set.tlead;
-  if(now>=du-S.set.tlead*6e4&&now<du&&!S.fired.includes(k)){S.fired.push(k);save();fireTask(t,Math.ceil((du-now)/6e4));return}}}
+function checkAlarms(){if(!S.ob||$("ov").classList.contains("show")||$("tut").classList.contains("show"))return;if(S.fired.length>300)S.fired=S.fired.slice(-200);const now=Date.now(),t0=nowISO();
+ if(S.set.alarm)for(const dd of[t0,add(t0,1)])for(const s of dayEv(dd)){if(s.alarm===false||isDone(s,dd))continue;const st=new Date(dd+"T"+s.a+":00").getTime(),L=s.lead||S.set.lead,k="e|"+s.id+"|"+dd+"|"+s.a+"|"+L;
+  if(now>=st-L*6e4&&now<st&&!S.fired.includes(k)){S.fired.push(k);save();fireAlarm({...s,d:dd},Math.ceil((st-now)/6e4));return}}
+ if(S.set.talarm)for(const t of S.tasks){if(t.done||t.alarm===false)continue;const du=new Date(t.d+"T"+t.w+":00").getTime(),TL=t.lead||S.set.tlead,k="t|"+t.id+"|"+t.d+"|"+t.w+"|"+TL;
+  if(now>=du-TL*6e4&&now<du&&!S.fired.includes(k)){S.fired.push(k);save();fireTask(t,Math.ceil((du-now)/6e4));return}}}
 function fireTask(t,min,test){ring();const w=(test?"Contoh alarm: ":"")+leftLbl(min);
  sheet(`<div style="text-align:center"><div class="ico" style="margin:0 auto 10px;width:48px;height:48px;border-radius:16px;background:var(--tugbg);color:var(--tug)">${ic("tugas")}</div><h2>Pengingat Tugas</h2><div class="tt" style="font-size:16px;margin-top:10px">${esc(t.j)}</div><div class="meta" style="font-size:13px">${esc(t.mk)} • Tenggat ${fmt(t.d,1)} pukul ${t.w} WIB</div><div class="meta">${w}</div></div><div class="two" style="margin-top:18px"><button class="btn sec" style="margin:0" onclick="closeSheet()">Tutup</button><button class="btn" style="margin:0" onclick="closeSheet();S.tf='Mendatang';go('tugas')">Lihat Tugas</button></div>`);
- try{if(!test&&"Notification" in window&&Notification.permission==="granted")new Notification("SELARAS: "+t.j,{body:"Tenggat pukul "+t.w+" ("+w+")"})}catch(e){}}
+ if(!test)notify("SELARAS: "+t.j,"Tenggat pukul "+t.w+" ("+w+")")}
 function togTAlarm(){S.set.talarm=!S.set.talarm;if(S.set.talarm)askNotif();toast(S.set.talarm?"Alarm tenggat tugas diaktifkan":"Alarm tenggat tugas dimatikan");render()}
-function tAlarmSet(){sheet(`<h2>Alarm tenggat tugas</h2><div class="sub">Pengingat dibunyikan sebelum tenggat tugas.</div><div class="chips">${[360,720,1440,2880].map(m=>`<button class="${S.set.tlead===m?"on":""}" onclick="S.set.tlead=${m};S.set.talarm=true;askNotif();closeSheet();toast('Alarm ${tLbl(m)} sebelum tenggat');render()">${tLbl(m)} sebelum</button>`).join("")}</div><div class="meta" style="margin-top:14px;line-height:1.5">Alarm hanya berbunyi saat SELARAS sedang terbuka di browser.</div>`)}
+function tAlarmSet(){sheet(`<h2>Alarm tenggat tugas</h2><div class="sub">Pengingat dibunyikan sebelum tenggat tugas.</div><div class="chips">${[720,1440,2880,4320].map(m=>`<button class="${S.set.tlead===m?"on":""}" onclick="S.set.tlead=${m};S.set.talarm=true;askNotif();closeSheet();toast('Alarm ${tLbl(m)} sebelum tenggat');render()">${tLbl(m)} sebelum</button>`).join("")}</div><div class="meta" style="margin-top:14px;line-height:1.5">Alarm hanya berbunyi saat SELARAS sedang terbuka di browser.</div>`)}
 /* sub-tugas */
 let SUBS=[];
 function subsHtml(t){const a=t.subs||[];if(!a.length)return"";const n=a.filter(x=>x.done).length;
@@ -241,22 +308,17 @@ function subTog(tid,sid){const t=S.tasks.find(x=>x.id===tid),q=t.subs.find(x=>x.
 function subsForm(){const el=$("subf");if(!el)return;el.innerHTML=SUBS.map((x,i)=>`<div class="subr"><button class="si ${x.done?"done":""}" onclick="SUBS[${i}].done=!SUBS[${i}].done;subsForm()" aria-label="Tandai sub-tugas"><span class="cb">${x.done?ic("chk").replace(/18px/g,"12px"):""}</span></button><span class="sbt">${esc(x.t)}</span><button class="ck del" onclick="SUBS.splice(${i},1);subsForm()" aria-label="Hapus sub-tugas">${ic("x").replace(/18px/g,"14px")}</button></div>`).join("")}
 function subAdd(){const i=$("f9"),v=i.value.trim();if(!v)return;SUBS.push({id:Date.now()+SUBS.length,t:v,done:false});i.value="";subsForm();i.focus()}
 /* jadwal bentrok */
-function conflict(o,id){const ds=[];if(o.rep==="weekly"){for(let i=0;i<12;i++){const d=add(o.d,i*7);if(o.until&&d>o.until)break;ds.push(d)}}else ds.push(o.d);
- for(const d of ds)for(const s of S.sched){if(s.id===id)continue;if(occ(s,d)&&mins(o.a)<mins(s.b)&&mins(s.a)<mins(o.b))return{s,d}}return null}
-function confSheet(c,id){sheet(`<h2>Jadwal bentrok</h2><div class="sub" style="margin:6px 0 16px;line-height:1.5">Waktunya tumpang tindih dengan <b>${esc(c.s.j)}</b> (${c.s.a}–${c.s.b}) pada ${fmt(c.d,1)}.</div><div class="two"><button class="btn sec" style="margin:0" onclick="closeSheet()">Ubah Waktu</button><button class="btn" style="margin:0" onclick="closeSheet();saveSched(${id},true)">Tetap Simpan</button></div>`)}
+function conflict(o,id){const ds=[];if(o.h!==undefined){const d0=add(o.from,(o.h-wd(o.from)+7)%7);for(let i=0;i<12;i++){const d=add(d0,i*7);if(o.until&&d>o.until)break;ds.push(d)}}else ds.push(o.d);
+ for(const d of ds)for(const x of dayEv(d)){if(x.id===id)continue;if(mins(o.a)<be(x.a,x.b)&&mins(x.a)<be(o.a,o.b))return{s:x,d}}return null}
+function confSheet(c,id,k){sheet(`<h2>Jadwal bentrok</h2><div class="sub" style="margin:6px 0 16px;line-height:1.5">Waktunya tumpang tindih dengan <b>${esc(c.s.j)}</b> (${c.s.a}–${c.s.b}) pada ${fmt(c.d,1)}.</div><div class="two"><button class="btn sec" style="margin:0" onclick="closeSheet()">Ubah Waktu</button><button class="btn" style="margin:0" onclick="closeSheet();${k==="kuliah"?"saveKuliah":"saveSched"}(${id},true,true)">Tetap Simpan</button></div>`)}
 /* tema */
 function applyTheme(){const t=S.set.theme,dk=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dk?"dark":"light";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?"#0E1626":"#F4F7FB"}
 const themeLbl=()=>({auto:"Otomatis (ikuti perangkat)",light:"Terang",dark:"Gelap"}[S.set.theme]||"Otomatis (ikuti perangkat)");
 function themeSet(){sheet(`<h2>Tampilan</h2><div class="sub">Pilih tema terang atau gelap.</div><div class="chips">${[["auto","Otomatis"],["light","Terang"],["dark","Gelap"]].map(a=>`<button class="${S.set.theme===a[0]?"on":""}" onclick="S.set.theme='${a[0]}';closeSheet();toast('Tampilan: ${a[1]}');render()">${a[1]}</button>`).join("")}</div><div class="meta" style="margin-top:14px">Otomatis mengikuti pengaturan tema perangkat Anda.</div>`)}
-/* cadangan */
-function exportData(){try{const j=JSON.stringify({app:"SELARAS",versi:1,diekspor:new Date().toISOString(),data:{prof:S.prof,set:S.set,tasks:S.tasks,sched:S.sched,nid:S.nid}},null,1),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download="selaras-cadangan-"+nowISO()+".json";document.body.appendChild(a);a.click();a.remove();toast("Berkas cadangan diunduh")}catch(e){toast("Gagal menyimpan berkas")}}
-let PEND=null;
-function impFile(inp){const f=inp.files[0];inp.value="";if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),d=o.data;if(o.app!=="SELARAS"||!d||!Array.isArray(d.tasks)||!Array.isArray(d.sched))throw 0;PEND=d;sheet(`<h2>Pulihkan data?</h2><div class="sub" style="margin:6px 0 16px;line-height:1.5">Berkas berisi ${d.tasks.length} tugas dan ${d.sched.length} jadwal. Data di aplikasi sekarang akan diganti.</div><div class="two"><button class="btn sec" style="margin:0" onclick="closeSheet()">Batal</button><button class="btn" style="margin:0" onclick="doImport()">Pulihkan</button></div>`)}catch(e){toast("Berkas tidak valid")}};r.readAsText(f)}
-function doImport(){const d=PEND,mx=Math.max(0,...d.tasks.map(x=>x.id||0),...d.sched.map(x=>x.id||0))+1,b=fresh();S=Object.assign(b,{ob:true,tab:"profil",prof:Object.assign(b.prof,d.prof),tasks:d.tasks,sched:d.sched,nid:Math.max(d.nid||1,mx)});S.set=Object.assign(b.set,d.set);S.sel=TODAY;closeSheet();toast("Data berhasil dipulihkan");render()}
 function togAlarm(){S.set.alarm=!S.set.alarm;if(S.set.alarm)askNotif();toast(S.set.alarm?"Alarm kegiatan diaktifkan":"Alarm kegiatan dimatikan");render()}
 function askNotif(){try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
 function alarmSet(){let n="Notifikasi browser tidak didukung di perangkat ini.";try{if("Notification" in window)n={granted:"Notifikasi browser sudah diizinkan.",denied:"Notifikasi browser diblokir di pengaturan browser.",default:"Ketuk Izinkan agar notifikasi muncul di layar."}[Notification.permission]}catch(e){}
- sheet(`<h2>Alarm jadwal kegiatan</h2><div class="sub">Pengingat dibunyikan sebelum kegiatan dimulai.</div><div class="chips">${[30,60,120,180].map(m=>`<button class="${S.set.lead===m?"on":""}" onclick="S.set.lead=${m};S.set.alarm=true;askNotif();closeSheet();toast('Alarm ${leadLbl(m)} sebelum kegiatan');render()">${leadLbl(m)} sebelum</button>`).join("")}</div><div class="meta" style="margin-top:14px;line-height:1.5">${n}<br>Alarm hanya berbunyi saat SELARAS sedang terbuka di browser.</div>`)}
+ sheet(`<h2>Alarm jadwal kegiatan</h2><div class="sub">Pengingat dibunyikan sebelum kegiatan dimulai.</div><div class="chips">${[60,90,120,360,720,1440].map(m=>`<button class="${S.set.lead===m?"on":""}" onclick="S.set.lead=${m};S.set.alarm=true;askNotif();closeSheet();toast('Alarm ${leadLbl(m)} sebelum kegiatan');render()">${leadLbl(m)} sebelum</button>`).join("")}</div><div class="meta" style="margin-top:14px;line-height:1.5">${n}<br>Alarm hanya berbunyi saat SELARAS sedang terbuka di browser.</div>`)}
 let CAL={y:2026,m:10};
 function calOpen(){CAL={y:+S.sel.slice(0,4),m:+S.sel.slice(5,7)-1};calDraw()}
 function calGo(n){CAL.m+=n;if(CAL.m<0){CAL.m=11;CAL.y--}if(CAL.m>11){CAL.m=0;CAL.y++}calDraw()}
@@ -267,11 +329,193 @@ function calDraw(){const was=$("ov").classList.contains("show"),first=(new Date(
  const ys=[];for(let y=CAL.y-5;y<=CAL.y+5;y++)ys.push(y);
  sheet(`<div class="row sb"><button class="ck" onclick="calGo(-1)" aria-label="Bulan sebelumnya">${ic("back")}</button><div class="row" style="gap:6px"><select class="csel" aria-label="Bulan" onchange="CAL.m=+this.value;calDraw()">${MS.map((m,i)=>`<option value="${i}" ${i===CAL.m?"selected":""}>${m}</option>`).join("")}</select><select class="csel" aria-label="Tahun" onchange="CAL.y=+this.value;calDraw()">${ys.map(y=>`<option ${y===CAL.y?"selected":""}>${y}</option>`).join("")}</select></div><button class="ck" style="transform:scaleX(-1)" onclick="calGo(1)" aria-label="Bulan berikutnya">${ic("back")}</button></div><div class="cal">${g}</div><div class="two" style="margin-top:12px"><button class="btn sec" style="margin:0" onclick="closeSheet()">Tutup</button><button class="btn" style="margin:0" onclick="S.sel='${TODAY}';closeSheet();render()">Hari ini</button></div>`);
  if(was)document.querySelector("#ov .sheet").style.animation="none"}
+function kuliahHint(id){sheet(`<h2>Ini jadwal kuliah?</h2><div class="sub" style="margin:6px 0 16px;line-height:1.5">Kategori ini terdengar seperti kuliah. Jadwal kuliah sebaiknya ditaruh di tab Kuliah agar berulang tiap minggu dan tidak bercampur dengan kegiatan.</div><div class="two"><button class="btn sec" style="margin:0" onclick="closeSheet();saveSched(${id},false,true)">Tetap Kegiatan</button><button class="btn" style="margin:0" onclick="closeSheet();toKuliah(${id})">Jadikan Kuliah</button></div>`)}
+function toKuliah(id){const j=gv("f2"),d=$("f3").value,a=$("f4").value,b=$("f5").value;
+ if(!j||!d||!a||!b){$("err").textContent="Isi nama, tanggal, dan jam dulu sebelum memindahkan.";return}
+ if(badTime(a,b)){$("err").textContent="Jam selesai harus setelah jam mulai. Boleh melewati tengah malam, maksimal 12 jam.";return}
+ if(id)S.sched=S.sched.filter(x=>x.id!==id);
+ S.kuliah.push({id:S.nid++,j,h:wd(d),a,b,l:gv("f6"),dosen:"",from:d,until:"",note:gv("f7"),alarm:$("f8").classList.contains("on"),lead:readLead()});
+ S.jt="Kuliah";S.jh=wd(d);S.view=null;toast("Dipindahkan ke Kuliah (setiap "+HR[wd(d)]+")");render()}
+function homeSummary(){const d=S.sel,T=nowISO(),ev=dayEv(d).filter(x=>!isDone(x,d)),kl=ev.filter(x=>x.tipe==="kuliah").length,kg=ev.length-kl,tg=S.tasks.filter(t=>t.d===d&&!t.done).length,late=S.tasks.filter(t=>!t.done&&t.d<T).length;
+ let nx="";if(d===T){const now=Date.now(),at=(x,k)=>new Date(d+"T"+x[k]+":00").getTime(),cur=ev.find(x=>at(x,"a")<=now&&now<endMs(x,d)),nxt=ev.find(x=>at(x,"a")>now);
+  nx=cur?`<div class="card nxc"><span class="tag ok">Sedang berlangsung</span><div class="tt" style="margin-top:6px">${esc(cur.j)}</div><div class="meta">${cur.a}–${cur.b} • ${esc(cur.l||"Lokasi belum diisi")}</div></div>`:nxt?`<div class="card nxc"><span class="tag kg">Selanjutnya • ${leftLbl(Math.ceil((at(nxt,"a")-now)/6e4))}</span><div class="tt" style="margin-top:6px">${esc(nxt.j)}</div><div class="meta">${nxt.a}–${nxt.b} • ${esc(nxt.l||"Lokasi belum diisi")}</div></div>`:`<div class="card nxc"><div class="meta">Tidak ada agenda tersisa hari ini.</div></div>`}
+ return nx+`<div class="stats" style="margin-top:12px"><div class="stat"><b>${kl}</b><span>Kuliah</span></div><div class="stat"><b>${kg}</b><span>Kegiatan</span></div><div class="stat"><b>${tg}</b><span>Tugas tenggat</span></div></div>`+(late?`<button class="late" onclick="S.tf='Mendatang';go('tugas')">${late} tugas terlambat • Lihat</button>`:"")}
+function migrate(){let ch=false;S.sched=S.sched.filter(x=>{if(x.rep==="weekly"){S.kuliah.push({id:x.id,j:x.j,h:wd(x.d),a:x.a,b:x.b,l:x.l&&x.l!=="-"?x.l:"",dosen:"",from:x.d,until:x.until||"",note:x.note||"",alarm:x.alarm!==false});ch=true;return false}if("rep" in x||"until" in x){delete x.rep;delete x.until;ch=true}return true});if(!S.tut&&(S.tasks.length||S.sched.length||S.kuliah.length)){S.tut=true;ch=true}if(ch)save()}
+function saveKuliah(id,force){const o={j:gv("f1"),h:HR.indexOf($("f2").value),a:$("f4").value,b:$("f5").value,l:gv("f6"),dosen:gv("f11"),from:$("f12").value,until:$("f10").value,note:gv("f7"),alarm:$("f8").classList.contains("on"),lead:readLead()};
+ if(!o.j||!o.a||!o.b||!o.from){$("err").textContent="Mata kuliah, jam, dan tanggal mulai berlaku wajib diisi.";return}
+ if(badTime(o.a,o.b)){$("err").textContent="Jam selesai harus setelah jam mulai. Boleh melewati tengah malam, maksimal 12 jam.";return}
+ if(o.until&&o.until<o.from){$("err").textContent="Tanggal akhir harus setelah tanggal mulai berlaku.";return}
+ if(!force){const c=conflict(o,id);if(c){confSheet(c,id,"kuliah");return}}
+ wcSave(o.j);if(id)Object.assign(S.kuliah.find(x=>x.id===id),o);else S.kuliah.push({id:S.nid++,...o});
+ S.jt="Kuliah";S.jh=o.h;S.view=null;toast(id?"Perubahan kuliah disimpan":"Kuliah berhasil disimpan");render()}
+function addChoose(){const row=(c,ic2,t,m,fn)=>`<button class="card evt" style="width:100%;text-align:left;margin-top:10px" onclick="closeSheet();${fn}"><div class="ico" style="${c}">${ic(ic2)}</div><div><div class="tt">${t}</div><div class="meta">${m}</div></div></button>`;
+ sheet(`<h2>Tambah apa?</h2><div class="sub" style="margin-top:4px">Pilih sesuai jenisnya.</div>`+row("","jadwal","Kuliah","Jadwal mata kuliah yang berulang tiap minggu","openV('kuliah')")+row("background:var(--kegbg);color:var(--keg)","bell","Kegiatan","Acara bertanggal, misalnya rapat atau seminar","openV('sched')")+row("background:var(--tugbg);color:var(--tug)","tugas","Tugas","Pekerjaan yang punya tenggat","openV('task')"))}
+function kuliahView(){const hs=["Sen","Sel","Rab","Kam","Jum","Sab","Min"],tw=wd(nowISO()),m=mon(nowISO()),h=S.jh==null?tw:S.jh,l=S.kuliah.filter(k=>k.h===h).sort((a,b)=>mins(a.a)-mins(b.a));
+ return `<div class="card" style="margin-top:14px;padding:8px"><div class="week">${hs.map((x,i)=>`<button class="wd ${h===i?"on":""} ${S.kuliah.some(k=>k.h===i)?"has":""}" onclick="S.jh=${i};render()">${x}<b>${+add(m,i).slice(8)}</b><u></u></button>`).join("")}</div></div>
+ <div class="st"><h2><i class="dot kl"></i>Kuliah ${HR[h]}${h===tw?" (hari ini)":""} <small>(${l.length})</small></h2><button class="btn sm" onclick="openV('kuliah')">+ Tambah</button></div>`+(l.length?l.map(k=>{const nd=nextOcc(k);return scard({...k,tipe:"kuliah",kat:"Kuliah",ended:nd===null},nd,true)}).join(""):emptyT("Tidak ada kuliah","Belum ada mata kuliah pada hari "+HR[h]+".","+ Tambah Kuliah","openV('kuliah')"))}
+function kegiatanView(){const L={"7 Hari ke Depan":evWeek(),Mendatang:evList("up")},l=L[S.jf]||L["7 Hari ke Depan"];
+ return `<div class="chips" style="margin-top:14px">${Object.keys(L).map(k=>`<button class="${S.jf===k?"on":""}" onclick="S.jf='${k}';render()">${k} (${L[k].length})</button>`).join("")}</div><div class="st"><h2><i class="dot kg"></i>Kegiatan ${S.jf}</h2><button class="btn sm" onclick="openV('sched')">+ Tambah</button></div>`+(S.jf==="Selesai"?`<div class="meta" style="margin-top:6px;line-height:1.5">Kegiatan pindah ke sini otomatis setelah jam selesainya lewat.</div>`:S.jf==="7 Hari ke Depan"?`<div class="meta" style="margin-top:6px;line-height:1.5">Kegiatan dari hari ini sampai ${fmt(add(nowISO(),6),1).replace(/ \d{4}$/,"")}.</div>`:S.jf==="Mendatang"?`<div class="meta" style="margin-top:6px;line-height:1.5">Kegiatan mulai ${fmt(add(nowISO(),7),1).replace(/ \d{4}$/,"")} dan seterusnya.</div>`:"")+(l.length?evGroups(l):emptyT("Belum ada kegiatan","Kegiatan bertanggal seperti rapat atau seminar muncul di sini.","+ Tambah Kegiatan","openV('sched')"))}
+/* jam lewat tengah malam */
+const be=(a,b)=>mins(b)<=mins(a)?mins(b)+1440:mins(b),badTime=(a,b)=>{const d=mins(b)-mins(a);return d===0||(d<0&&d+1440>720)},endMs=(s,d)=>new Date((mins(s.b)<=mins(s.a)?add(d,1):d)+"T"+s.b+":00").getTime();
+/* selesai */
+function nextOcc(k){const T=nowISO();for(let i=0;i<400;i++){const d=add(T,i);if(wd(d)===k.h&&kocc(k,d)&&!isDone({...k,tipe:"kuliah"},d))return d}return null}
+const isDone=(s,d)=>isPast(s,d)||S.fin.includes((s.tipe==="kuliah"?"k":"g")+s.id+"|"+d);
+let SNK=null;
+function agendaHtml(d){const all=dayEv(d),ev=all.filter(x=>!isDone(x,d)),n=all.length-ev.length,
+ foot=n?`<button class="lnk" style="display:block;margin:14px auto 0" onclick="S.jt='Selesai';go('jadwal')">✓ ${n} sudah selesai • Lihat di Selesai</button>`:"";
+ if(ev.length)return ev.map(x=>scard(x,d)).join("")+foot;
+ return (n?`<div class="card empty"><b>Semua agenda selesai</b><p>Tidak ada agenda tersisa pada tanggal ini.</p></div>`:emptyT("Belum ada agenda","Tambahkan jadwal kuliah atau kegiatan di tanggal ini.","+ Tambah","addChoose()"))+foot}
+function finList(type){const T=nowISO(),out=[];for(let d=T;d>=add(T,-30);d=add(d,-1)){const day=dayEv(d).filter(x=>(type==="kuliah")===(x.tipe==="kuliah")&&isDone(x,d));out.push(...day.reverse().map(s=>({s,d})))}return out}
+function finView(){const k=S.js||"Kuliah",A=finList("kuliah"),B=finList("kegiatan"),l=k==="Kuliah"?A:B;
+ return `<div class="tabs t2" style="margin-top:14px">${[["Kuliah",A],["Kegiatan",B]].map(a=>`<button class="${k===a[0]?"on":""}" onclick="S.js='${a[0]}';render()">${a[0]} (${a[1].length})</button>`).join("")}</div><div class="st"><h2><i class="dot" style="background:var(--grn)"></i>${k} Selesai <small>(30 hari terakhir)</small></h2></div><div class="meta" style="margin-top:6px;line-height:1.5">${k} pindah ke sini otomatis setelah jam selesainya lewat, atau saat Anda mengetuk centang hijau.</div>`+(l.length?evGroups(l,true):emptyT("Belum ada "+k.toLowerCase()+" yang selesai",k+" yang sudah lewat akan muncul di sini.","+ Tambah "+k,k==="Kuliah"?"openV('kuliah')":"openV('sched')"))}
+function snack(m,o){const e=$("snack");SNK=o;e.innerHTML=`<span>${m}</span><button onclick="snackUndo()">Urungkan</button><button onclick="snackView()">Lihat</button>`;e.classList.add("show");clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove("show"),6000)}
+function snackHide(){$("snack").classList.remove("show")}
+function snackUndo(){if(SNK)unDone(SNK.k);snackHide()}
+function snackView(){if(SNK){S.jt="Selesai";S.js=SNK.t==="k"?"Kuliah":"Kegiatan";snackHide();go("jadwal")}}
+function markDone(t,id,d,ev){const s=t==="k"?S.kuliah.find(x=>x.id===id):S.sched.find(x=>x.id===id);if(!s)return;
+ if(d>nowISO()){toast("Belum bisa ditandai selesai");return}
+ const k=t+id+"|"+d;if(!S.fin.includes(k))S.fin.push(k);celebrate(ev,14);snack((t==="k"?"Kuliah":"Kegiatan")+" dipindahkan ke Selesai",{k,t});render()}
+function unDone(k){S.fin=S.fin.filter(x=>x!==k);snackHide();toast("Dikembalikan ke daftar");render()}
+/* pengingat per item */
+function chipsLead(opts,cur){return `<div class="chips" id="lead" style="margin-top:10px">${opts.map(m=>`<button type="button" data-m="${m}" class="${m===cur?"on":""}" onclick="leadPick(this)">${leadLbl(m)}</button>`).join("")}</div>`}
+function alarmFld(x,w){const cur=x.lead||S.set.lead,opts=[...new Set([60,90,120,cur])].sort((a,b)=>a-b);
+ return `<div class="fld"><div class="row sb"><div><div class="lab">Alarm Pengingat</div><div style="font-size:13px;font-weight:600;margin-top:3px">Bunyi sebelum ${w} dimulai${S.set.alarm?"":" (alarm nonaktif di Profil)"}</div></div><button type="button" class="sw ${x.alarm!==false?"on":""}" id="f8" onclick="this.classList.toggle('on')" aria-label="Alarm pengingat"></button></div>${chipsLead(opts,cur)}</div>`}
+function taskAlarmFld(x){const cur=x.lead||S.set.tlead,opts=[...new Set([1440,2880,4320,cur])].sort((a,b)=>a-b);
+ return `<div class="fld"><div class="row sb"><div><div class="lab">Pengingat Tenggat</div><div style="font-size:13px;font-weight:600;margin-top:3px">Bunyi sebelum tenggat${S.set.talarm?"":" (alarm nonaktif di Profil)"}</div></div><button type="button" class="sw ${x.alarm!==false?"on":""}" id="f8" onclick="this.classList.toggle('on')" aria-label="Pengingat tenggat"></button></div>${chipsLead(opts,cur)}</div>`}
+function leadPick(b){b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}
+function readLead(){const b=document.querySelector("#lead button.on");return b?+b.dataset.m:undefined}
+/* warna & sapaan */
+let WC=null;
+const MKC=["#3B82C4","#1FA39A","#D9A21B","#D4537E","#A8672D","#7CA32F","#2BB3D6","#6B7C93"],mkKey=n=>(n||"").trim().toLowerCase();
+function mkColor(n){const k=mkKey(n);if(!k)return MKC[7];if(S.mkc&&S.mkc[k]!=null)return MKC[S.mkc[k]];let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;return MKC[h%8]}
+const wcRow=cur=>`<div class="fld"><div class="lab">Warna mata kuliah (opsional, otomatis jika tidak dipilih)</div><div class="wcs" id="wcs">${MKC.map((c,i)=>`<button type="button" class="wc ${cur===i?"on":""}" style="background:${c}" data-i="${i}" onclick="wcPick(${i})" aria-label="Warna ${i+1}"></button>`).join("")}</div></div>`;
+function wcPick(i){WC=i;document.querySelectorAll("#wcs .wc").forEach(b=>b.classList.toggle("on",+b.dataset.i===i))}
+function wcSave(n){if(WC!=null&&mkKey(n))S.mkc[mkKey(n)]=WC}
+function greetCard(){const h=new Date().getHours(),n=esc(S.prof.nama.trim().split(" ")[0]||"Mahasiswa"),T=nowISO(),na=dayEv(T).filter(x=>!isDone(x,T)).length,nf=dayEv(T).length-na,tg=S.tasks.filter(t=>t.d===T&&!t.done).length;
+ const g=h<11?["Selamat pagi","pagi"]:h<15?["Selamat siang","siang"]:h<18?["Selamat sore","sore"]:["Selamat malam","malam"];
+ const I2={pagi:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',siang:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>',sore:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 7v2M4.5 11l1.5 1.5M19.5 11L18 12.5"/>',malam:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
+ const parts=[na?na+" agenda":"",tg?tg+" tugas jatuh tempo":""].filter(Boolean),msg=parts.length?"Hari ini ada "+parts.join(" dan ")+".":(nf?"Semua agenda hari ini sudah selesai.":"Belum ada agenda hari ini. Santai dulu, atau tambahkan rencanamu.");
+ return `<div class="greet ${g[1]}"><div class="gic"><svg class="ic" viewBox="0 0 24 24" style="width:26px;height:26px" aria-hidden="true">${I2[g[1]]}</svg></div><div><div class="gt">${g[0]}, ${n}!</div><div class="gs">${msg}</div></div></div>`}
+/* efek gerak: GSAP + ScrollTrigger, Lenis, Motion */
+const FXR=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+let FXOK=false,LEN=null,LASTK="",FH=false;const FXP=new Set(),fxM=()=>window.Motion||window.motion;
+const FXU={gsap:["https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js","https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"],
+ st:["https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js","https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"],
+ lenis:["https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js","https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"],
+ motion:["https://cdn.jsdelivr.net/npm/motion@12.23.0/dist/motion.js","https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js","https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.js"]};
+function loadJs(u,ok){return new Promise(res=>{let i=0;const next=()=>{if(i>=u.length){res(false);return}const sc=document.createElement("script");sc.src=u[i++];sc.async=true;sc.crossOrigin="anonymous";sc.onload=()=>{if(ok())res(true);else{sc.remove();next()}};sc.onerror=()=>{sc.remove();next()};document.head.appendChild(sc)};next()})}
+async function fxLoad(){if(!FXR)return;try{const g=loadJs(FXU.gsap,()=>!!window.gsap).then(a=>a?loadJs(FXU.st,()=>!!window.ScrollTrigger):false),l=loadJs(FXU.lenis,()=>!!window.Lenis),m=loadJs(FXU.motion,()=>!!fxM());await Promise.all([g,l,m]);fxInit()}catch(e){}}
+function fxInit(){try{
+ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.defaults({scroller:"#screen"})}
+ if(window.Lenis){const el=$("screen");LEN=new Lenis({wrapper:el,content:el,duration:1.05,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,smoothTouch:false,syncTouch:false});
+  if(window.gsap&&window.ScrollTrigger){LEN.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>LEN.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const f=t=>{LEN.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)}}
+ FXOK=!!(window.gsap&&window.ScrollTrigger)||!!fxM();LASTK="";fxRun(true);setInterval(fxWatch,1500)}catch(e){FXOK=false;fxReveal()}}
+function fxTop(){try{if(LEN)LEN.scrollTo(0,{immediate:true,force:true})}catch(e){}$("screen").scrollTop=0}
+function fxSplit(el){const out=[];[...el.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.appendChild(document.createTextNode(w));else{const sp=document.createElement("span");sp.className="wsp";sp.textContent=w;f.appendChild(sp);out.push(sp)}});n.replaceWith(f)}});return out}
+function fxReveal(){document.querySelectorAll(".wsp").forEach(w=>{w.style.opacity="";w.style.transform=""});FXP.forEach(e=>{e.style.opacity=""});FXP.clear()}
+function fxWatch(){if(!FXP.size)return;const sc=$("screen").getBoundingClientRect(),now=Date.now();FXP.forEach(e=>{if(!e.isConnected){FXP.delete(e);return}const r=e.getBoundingClientRect();if(r.top<sc.bottom-4&&r.bottom>sc.top&&now-(e._t||now)>2500){e.querySelectorAll(".wsp").forEach(w=>{w.style.opacity="";w.style.transform=""});if(!e.querySelector(".wsp"))e.style.opacity="";FXP.delete(e)}})}
+function fxRun(initial){if(!FXOK||!FXR)return;try{
+ const sc=$("screen"),M=fxM(),G=!!(window.gsap&&window.ScrollTrigger);if(LEN)LEN.resize();if(G)ScrollTrigger.getAll().forEach(t=>t.kill());
+ const key=[S.ob,S.tab,S.view?S.view.t+(S.view.id||""):"",S.tab==="jadwal"?S.jt+(S.jt==="Selesai"?S.js:""):""].join("|"),fresh=key!==LASTK;LASTK=key;
+ const top0=sc.getBoundingClientRect().top,vis=e=>e.getBoundingClientRect().top<top0+sc.clientHeight;
+ if(G){
+  if(fresh)sc.querySelectorAll("h1,.st h2,.greet .gt").forEach(el=>{if(initial&&vis(el))return;const w=fxSplit(el);if(!w.length)return;el._t=Date.now();FXP.add(el);
+   gsap.fromTo(w,{y:16,opacity:0},{y:0,opacity:1,duration:.55,ease:"power2.out",stagger:.07,scrollTrigger:{trigger:el,scroller:sc,start:"top 92%",once:true},onComplete:()=>{w.forEach(x=>{x.style.transform="";x.style.opacity=""});FXP.delete(el)}})});
+  const gr=sc.querySelector(".greet");if(gr)gsap.to(gr,{yPercent:-10,opacity:.7,ease:"none",scrollTrigger:{trigger:gr,scroller:sc,start:"top top",end:"bottom top",scrub:.4}});
+  ScrollTrigger.refresh()}
+ if(M&&fresh)[...sc.querySelectorAll(".card,.fld,.stat,.tabs,.chips")].forEach((el,i)=>{if(initial&&vis(el))return;el.style.opacity="0";el._t=Date.now();FXP.add(el);const d=Math.min(i,8)*.05;
+  M.inView(el,()=>{FXP.delete(el);try{const a=M.animate(el,{opacity:[0,1],y:[14,0]},{duration:.45,delay:d});if(a&&a.finished)a.finished.then(()=>{el.style.transform=""}).catch(()=>{})}catch(e){el.style.opacity=""}},{root:sc,margin:"0px 0px -6% 0px"})});
+ fxHover()}catch(e){fxReveal()}}
+function fxHover(){const M=fxM();if(FH||!M)return;FH=true;const ph=document.querySelector(".phone"),hv=".card,.btn,.chips button,.tabs button,.ck,.round,.wd,.cd,.set,nav button,.si,.lnk",pr=".btn,.chips button,.tabs button,.ck,.round,nav button,.lnk,.set",can=matchMedia("(hover:hover)").matches,big=t=>t.matches(".card,.set"),pick=(e,q)=>e.target.closest?e.target.closest(q):null;let cur=null;
+ const go2=(t,o)=>{try{M.animate(t,o,{duration:.18})}catch(x){}};
+ if(can){ph.addEventListener("pointerover",e=>{const t=pick(e,hv);if(!t||t===cur)return;cur=t;go2(t,{scale:big(t)?1.012:1.06,y:big(t)?-2:0})},{passive:true});
+  ph.addEventListener("pointerout",e=>{const t=pick(e,hv);if(!t||(e.relatedTarget&&t.contains(e.relatedTarget)))return;if(cur===t)cur=null;go2(t,{scale:1,y:0})},{passive:true})}
+ ph.addEventListener("pointerdown",e=>{const t=pick(e,pr);if(t)go2(t,{scale:.95})},{passive:true});
+ ph.addEventListener("pointerup",e=>{const t=pick(e,pr);if(t)go2(t,{scale:can?1.06:1})},{passive:true});
+ ph.addEventListener("pointercancel",e=>{const t=pick(e,pr);if(t)go2(t,{scale:1})},{passive:true})}
+/* panduan interaktif */
+let CO=null;
+const mkB=()=>({t:S.tasks.length,k:S.kuliah.length,g:S.sched.length});
+const wrongForm=w=>S.view&&S.view.t!==w?{sel:".hd button:last-child",text:"Ini bukan formulir yang dimaksud. Ketuk Batal untuk kembali."}:null;
+const fieldStep=(ids,txt,save)=>{const e=ids.find(i=>!$(i)||!$(i).value);return e?{sel:"#"+e,text:txt[e]}:{sel:save,text:"Sudah lengkap. Ketuk tombol Simpan."}};
+const COACH=[
+ {n:"Tugas",ok:()=>S.tasks.length>CO.b.t,step:()=>wrongForm("task")||(S.view?fieldStep(["f1","f2","f4"],{f1:"Tulis nama mata kuliah, misalnya Basis Data.",f2:"Tulis nama tugasnya, misalnya Laporan Praktikum.",f4:"Pilih tanggal tenggat pengumpulan."},'button[onclick^="saveTask"]'):S.tab!=="tugas"?{sel:"nav button:nth-child(3)",text:"Ketuk menu Tugas."}:{sel:"#screen .st .btn.sm",text:"Ketuk + Tambah untuk membuat tugas."})},
+ {n:"Kuliah",ok:()=>S.kuliah.length>CO.b.k,step:()=>wrongForm("kuliah")||(S.view?fieldStep(["f1","f4","f5"],{f1:"Tulis nama mata kuliah. Hari sudah terisi, ubah bila perlu.",f4:"Pilih jam mulai kuliah.",f5:"Pilih jam selesai kuliah."},'button[onclick^="saveKuliah"]'):S.tab!=="jadwal"?{sel:"nav button:nth-child(2)",text:"Ketuk menu Jadwal."}:S.jt!=="Kuliah"?{sel:".tabs button:nth-child(2)",text:"Ketuk tab Kuliah."}:{sel:"#screen .st .btn.sm",text:"Ketuk + Tambah untuk membuat jadwal kuliah."})},
+ {n:"Kegiatan",ok:()=>S.sched.length>CO.b.g,step:()=>wrongForm("sched")||(S.view?fieldStep(["f1","f2","f4","f5"],{f1:"Tulis jenis kegiatannya, misalnya Rapat Himpunan.",f2:"Tulis nama kegiatannya.",f4:"Pilih jam mulai.",f5:"Pilih jam selesai."},'button[onclick^="saveSched"]'):S.tab!=="jadwal"?{sel:"nav button:nth-child(2)",text:"Ketuk menu Jadwal."}:S.jt!=="Kegiatan"?{sel:".tabs button:nth-child(3)",text:"Ketuk tab Kegiatan."}:{sel:"#screen .st .btn.sm",text:"Ketuk + Tambah untuk membuat kegiatan."})}];
+function coachApply(){document.querySelectorAll(".coach-pulse").forEach(e=>e.classList.remove("coach-pulse"));const b=$("coach"),ph=document.querySelector(".phone");
+ if(!CO||!S.ob){b.classList.remove("show");ph.classList.remove("coaching");return}
+ const M=COACH[CO.m];if(M.ok()){coachNext(true);return}
+ const st=M.step(),sh=$("ov").classList.contains("show")||$("tut").classList.contains("show");
+ ph.classList.add("coaching");b.classList.add("show");
+ const h=`<div class="cmn">MISI ${CO.m+1} DARI ${COACH.length} • ${M.n.toUpperCase()}</div><div class="cmt">${sh?"Ikuti jendela yang sedang tampil.":st.text}</div><div class="cmb"><button onclick="coachSkip()">Lewati misi</button><button onclick="coachEnd()">Tutup panduan</button></div>`;
+ if(CO.h!==h){CO.h=h;b.innerHTML=h}
+ if(!sh&&st.sel){let e=document.querySelector(st.sel);if(e&&st.sel[0]==="#")e=e.closest(".fld")||e;if(e){e.classList.add("coach-pulse");if(CO.last!==st.sel&&e.closest("#screen")){CO.last=st.sel;try{e.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}}}}}
+function coachNext(done){if(done){celebrate(null,28);toast("Misi "+(CO.m+1)+" selesai!")}CO.m++;CO.b=mkB();CO.last=null;CO.h="";
+ if(CO.m>=COACH.length){CO=null;coachApply();sheet(`<div style="text-align:center"><div class="ico" style="margin:0 auto 10px;width:56px;height:56px;border-radius:18px;background:var(--grnbg);color:var(--grn)">${ic("chk").replace(/18px/g,"30px")}</div><h2>Hebat, panduan selesai!</h2><div class="sub" style="margin:8px 0 16px;line-height:1.5">Kamu sudah membuat tugas, jadwal kuliah, dan kegiatan pertama. Semuanya bisa dilihat di Home. Panduan bisa dibuka lagi lewat tombol ?.</div><button class="btn" style="margin:0" onclick="closeSheet();go('home')">Lihat Home</button></div>`);return}
+ coachApply()}
+function coachSkip(){coachNext(false)}
+function coachEnd(){CO=null;coachApply();toast("Panduan ditutup. Buka lagi lewat tombol ?")}
+function coachStart(){S.tut=true;save();$("tut").classList.remove("show");S.view=null;S.tab="home";CO={m:0,b:mkB(),last:null,h:""};render()}
+function tutOpen(){tutDraw()}
+function tutDraw(){$("tut").innerHTML=`<div class="row sb"><span class="lab">Panduan</span><button class="lnk" onclick="tutEnd()">Lewati</button></div><div style="display:flex;justify-content:center;margin-top:20px"><svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#20334D"/><circle cx="50" cy="50" r="32" fill="none" stroke="#fff" stroke-width="3.2"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M50 22.5v3.5M50 74v3.5M22.5 50H26M74 50h3.5"/></g><path d="M50 30a10 10 0 0 1 0 20a10 10 0 0 0 0 20" fill="none" stroke="#6FB1E8" stroke-width="4.6" stroke-linecap="round"/><circle cx="50" cy="50" r="2.4" fill="#fff"/></svg></div><h2 style="font-size:22px;text-align:center;margin-top:18px">Yuk, coba langsung</h2><div class="sub" style="text-align:center;line-height:1.6;margin:8px 4px 0;font-size:14px">Kamu akan diarahkan membuat tiga hal pertama, dengan petunjuk langsung di layar. Isi dengan data aslimu supaya bisa langsung dipakai.</div><div style="margin-top:20px">${[["tugas","Misi 1: Buat tugas","Pekerjaan dengan tenggat","background:var(--tugbg);color:var(--tug)"],["jadwal","Misi 2: Tambah jadwal kuliah","Berulang tiap minggu",""],["bell","Misi 3: Tambah kegiatan","Acara bertanggal","background:var(--kegbg);color:var(--keg)"]].map(a=>`<div class="card evt" style="margin-top:10px"><div class="ico" style="${a[3]}">${ic(a[0])}</div><div><div class="tt">${a[1]}</div><div class="meta">${a[2]}</div></div></div>`).join("")}</div><div style="margin-top:auto"><button class="btn" style="margin-top:20px" onclick="coachStart()">Mulai Panduan</button><button class="ghost" onclick="tutEnd()">Lewati, saya bisa sendiri</button></div>`;$("tut").classList.add("show");$("tut").scrollTop=0}
+function tutEnd(){S.tut=true;save();$("tut").classList.remove("show");go("home")}
+function startApp(){S.ob=true;render();if(!S.tut)tutOpen()}
+/* foto profil */
+let FOTO="";
+const avIn=f=>f?`<img src="${f}" alt="Foto profil" style="width:100%;height:100%;object-fit:cover">`:ini();
+function fotoUpd(){const e=$("avf");if(e)e.innerHTML=avIn(FOTO);const b=$("fdel");if(b)b.style.display=FOTO?"":"none";const a=$("fadd");if(a)a.textContent=FOTO?"Ganti Foto":"Tambah Foto"}
+function pickFoto(inp){const f=inp.files[0];inp.value="";if(!f)return;if(!/^image\//.test(f.type)){toast("Pilih berkas gambar");return}
+ const img=new Image(),u=URL.createObjectURL(f);
+ img.onload=()=>{try{const n=320,c=document.createElement("canvas");c.width=c.height=n;const m=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,n,n);FOTO=c.toDataURL("image/jpeg",.85);fotoUpd();toast("Foto dipilih. Ketuk Simpan untuk menyimpan.")}catch(e){toast("Gagal memproses foto")}URL.revokeObjectURL(u)};
+ img.onerror=()=>{URL.revokeObjectURL(u);toast("Format foto tidak didukung")};img.src=u}
+function delFoto(){FOTO="";fotoUpd()}
+/* suara, getar, notifikasi */
+let AC=null,AUD=null,SBLOB=null;
+const VP={pendek:[200],sedang:[300,150,300],panjang:[500,200,500,200,500]};
+const dlab=d=>d===nowISO()?"Hari Ini":fmt(d,1).replace(/ \d{4}$/,"");
+function tugasHari(){const l=S.tasks.filter(t=>t.d===S.sel).sort((a,b)=>a.w.localeCompare(b.w));
+ return `<div class="st"><h2><i class="dot"></i>Tugas Tenggat ${dlab(S.sel)} <small>(${l.length})</small></h2><button class="lnk" onclick="go('tugas')">Lihat semua ›</button></div>`+(l.length?l.map(tcard).join(""):`<div class="meta" style="margin-top:10px">Tidak ada tugas yang jatuh tempo pada tanggal ini.</div>`)}
+const isPast=(s,d)=>endMs(s,d)<Date.now();
+function evList(kind){const T=nowISO(),out=[];for(const s of S.sched){const past=isDone(s,s.d);if((kind==="past"&&past&&s.d>=add(T,-30))||(kind==="up"&&!past&&s.d>add(T,6)))out.push({s,d:s.d})}
+ out.sort((x,y)=>(x.d+x.s.a).localeCompare(y.d+y.s.a));if(kind==="past")out.reverse();return out}
+function evWeek(){const T=nowISO(),e=add(T,6);return S.sched.filter(x=>x.d>=T&&x.d<=e&&!isDone(x,x.d)).map(x=>({s:x,d:x.d})).sort((x,y)=>(x.d+x.s.a).localeCompare(y.d+y.s.a))}
+function evGroups(l,hist){let last="",h="";for(const x of l){if(x.d!==last){last=x.d;h+=`<div class="lab" style="margin:18px 0 0;font-size:12px">${fmt(x.d)}${x.d===nowISO()?" • Hari ini":""}</div>`}h+=scard(x.s,x.d,false,hist)}return h}
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;AC=new C()}if(AC.state==="suspended")AC.resume();return AC}
+function seq(a,type,vol){const c=ac(),t0=c.currentTime;a.forEach(([f,st,du])=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t0+st);g.gain.exponentialRampToValueAtTime(.001,t0+st+du);o.connect(g);g.connect(c.destination);o.start(t0+st);o.stop(t0+st+du+.02)})}
+function stopSound(){try{if(AUD){AUD.pause();AUD.removeAttribute("src");AUD.load();AUD=null}}catch(e){}}
+function playSound(k){stopSound();k=k||S.set.sound;if(k==="senyap")return;
+ try{if(k==="berkas"&&SBLOB){AUD=new Audio(URL.createObjectURL(SBLOB));AUD.play().catch(()=>seq([[880,0,.3],[880,.4,.3],[880,.8,.3]],"sine",.3));setTimeout(stopSound,15000);return}
+ if(k==="lonceng")seq([[1318,0,1.2],[1760,.5,1.4]],"sine",.35);
+ else if(k==="digital")seq([[1000,0,.12],[1500,.18,.12],[1000,.36,.12],[1500,.54,.12],[1000,.72,.12],[1500,.9,.12]],"square",.12);
+ else if(k==="lembut")seq([[523,0,.5],[659,.3,.5],[784,.6,.8]],"sine",.3);
+ else seq([[880,0,.22],[880,.4,.22],[880,.8,.22]],"sine",.3)}catch(e){}}
+function vibrate(p){try{if("vibrate" in navigator)navigator.vibrate(VP[p||S.set.vibPat]||VP.sedang)}catch(e){}}
+function ring(){playSound();if(S.set.vib)vibrate()}
+function notify(title,body){try{if(!("Notification" in window)||Notification.permission!=="granted"||!document.hidden)return;
+ const o={body,icon:"icon-192.png",badge:"icon-192.png",tag:"selaras",renotify:true,vibrate:S.set.vib?VP[S.set.vibPat]:[]};
+ if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(title,o):new Notification(title,o)).catch(()=>{try{new Notification(title,o)}catch(e){}});else new Notification(title,o)}catch(e){}}
+function reqNotif(){try{Notification.requestPermission().then(()=>render())}catch(e){toast("Notifikasi tidak didukung")}}
+function togVib(){S.set.vib=!S.set.vib;if(S.set.vib)vibrate();render()}
+function setVib(p){S.set.vibPat=p;S.set.vib=true;vibrate(p);if(!("vibrate" in navigator))toast("Getar tidak didukung di perangkat ini");render()}
+function pickSnd(k){S.set.sound=k;playSound(k);render()}
+function berkasSnd(){if(SBLOB)pickSnd("berkas");else $("snd").click()}
+const sndLbl=()=>({bip:"Bip",lonceng:"Lonceng",digital:"Digital",lembut:"Lembut",senyap:"Senyap",berkas:S.set.soundName||"Berkas HP"}[S.set.sound]||"Bip");
+function idb(){return new Promise((res,rej)=>{const q=indexedDB.open("selaras",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function kvSet(k,v){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function kvGet(k){const d=await idb();return new Promise((res,rej)=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function pickSound(inp){const f=inp.files[0];inp.value="";if(!f)return;
+ if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|wav|ogg|aac|opus)$/i.test(f.name)){toast("Pilih berkas audio (mp3, m4a, wav, ogg)");return}
+ if(f.size>8e6){toast("Berkas terlalu besar (maksimal 8 MB)");return}
+ try{await kvSet("sound",f);SBLOB=f;S.set.sound="berkas";S.set.soundName=f.name;toast("Suara alarm diganti");playSound("berkas");render()}catch(e){toast("Gagal menyimpan suara")}}
 function render(){applyTheme();const on=S.ob;$("nav").style.display=on?"flex":"none";
  $("nav").innerHTML=[["home","Home"],["jadwal","Jadwal"],["tugas","Tugas"],["profil","Profil"]].map(([k,l])=>`<button class="${S.tab===k?"on":""}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${I[k]}</svg>${l}</button>`).join("");
- $("screen").innerHTML=!on?vOb():S.view?vForm():({home:vHome,jadwal:vJadwal,tugas:vTugas,profil:vProfil})[S.tab]();if(S.ob&&S.view&&S.view.t==="task")subsForm();save()}
+ $("screen").innerHTML=!on?vOb():S.view?vForm():({home:vHome,jadwal:vJadwal,tugas:vTugas,profil:vProfil})[S.tab]();if(S.ob&&S.view&&S.view.t==="task")subsForm();coachApply();fxRun();save()}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme)}catch(e){}
-render();setInterval(checkAlarms,15000);document.addEventListener("visibilitychange",checkAlarms);setTimeout(checkAlarms,800);
+try{kvGet("sound").then(b=>{SBLOB=b||null}).catch(()=>{})}catch(e){}
+migrate();
+setInterval(()=>{if(S.ob&&S.tab==="home"&&!S.view&&!$("ov").classList.contains("show")){const y=$("screen").scrollTop;render();$("screen").scrollTop=y}},60000);
+setInterval(()=>{if(CO)coachApply()},800);document.addEventListener("input",()=>{if(CO)coachApply()});
+render();setInterval(checkAlarms,15000);document.addEventListener("visibilitychange",checkAlarms);setTimeout(checkAlarms,800);if(S.ob&&!S.tut)tutOpen();fxLoad();
 </script>
 <script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",()=>{try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}})}</script>
 </body>
